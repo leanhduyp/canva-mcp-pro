@@ -23,7 +23,7 @@ export function createServer() {
     registerAllTools(server);
     return server;
 }
-async function runCliDiagnostics() {
+export async function runCliDiagnostics(options = {}) {
     console.log("=================================================");
     console.log(`CANVA MCP PRO v${SERVER_VERSION} - ENVIRONMENT DIAGNOSTICS (--test)`);
     console.log("=================================================\n");
@@ -91,9 +91,12 @@ async function runCliDiagnostics() {
         console.error("DIAGNOSTICS FAILED.");
     }
     console.log("=================================================");
-    process.exit(allOk ? 0 : 1);
+    if (options.exitOnDone ?? true) {
+        process.exit(allOk ? 0 : 1);
+    }
+    return allOk;
 }
-function showCliConfig() {
+export function showCliConfig(options = {}) {
     console.log("=================================================");
     console.log(`CANVA MCP PRO v${SERVER_VERSION} - CONFIGURATION (--config)`);
     console.log("=================================================\n");
@@ -111,9 +114,12 @@ function showCliConfig() {
     console.log("\nTools:");
     toolNames.forEach((t, i) => console.log(`  ${i + 1}. ${t}`));
     console.log("\n=================================================");
-    process.exit(0);
+    if (options.exitOnDone ?? true) {
+        process.exit(0);
+    }
+    return 0;
 }
-async function showAgentCard() {
+export async function showAgentCard(options = {}) {
     const cardPath = path.resolve(__dirname, "..", ".well-known", "agent.json");
     try {
         const content = await fs.readFile(cardPath, "utf-8");
@@ -121,33 +127,47 @@ async function showAgentCard() {
     }
     catch (err) {
         console.error("Error reading Agent Card:", err.message);
-        process.exit(1);
+        if (options.exitOnDone ?? true) {
+            process.exit(1);
+        }
+        return 1;
     }
-    process.exit(0);
+    if (options.exitOnDone ?? true) {
+        process.exit(0);
+    }
+    return 0;
 }
-async function showOAuthMetadata() {
+export async function showOAuthMetadata(options = {}) {
     const client = new CanvaClient();
     console.log(JSON.stringify(await client.getOAuth2Metadata(), null, 2));
-    process.exit(0);
+    if (options.exitOnDone ?? true) {
+        process.exit(0);
+    }
+    return 0;
 }
-const args = process.argv.slice(2);
-if (args.includes("--test")) {
-    runCliDiagnostics().catch((err) => {
-        console.error("Diagnostic error:", err);
-        process.exit(1);
-    });
-}
-else if (args.includes("--config")) {
-    showCliConfig();
-}
-else if (args.includes("--agent-card")) {
-    showAgentCard();
-}
-else if (args.includes("--oauth")) {
-    showOAuthMetadata();
-}
-else {
+export async function runCli(args = process.argv.slice(2), options = {}) {
+    if (args.includes("--test")) {
+        return runCliDiagnostics(options);
+    }
+    if (args.includes("--config")) {
+        return showCliConfig(options);
+    }
+    if (args.includes("--agent-card")) {
+        return showAgentCard(options);
+    }
+    if (args.includes("--oauth")) {
+        return showOAuthMetadata(options);
+    }
     serveStdio(createServer);
     console.error(`canva-mcp-pro server v${SERVER_VERSION} running on stdio`);
+    return 0;
+}
+const isExecutedDirectly = typeof process.argv[1] === "string" &&
+    path.resolve(process.argv[1]) === path.resolve(__filename);
+if (isExecutedDirectly) {
+    runCli().catch((err) => {
+        console.error("CLI startup error:", err);
+        process.exit(1);
+    });
 }
 //# sourceMappingURL=index.js.map

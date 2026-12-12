@@ -108,7 +108,6 @@ export function registerVisualTools(server: McpServer) {
       },
     },
     async (args) => {
-      let runErrored = false;
       try {
         const targetPath = resolvePresentationPath(args.presentation_path);
         const presenter = resolvePresenter(args.presenter);
@@ -196,7 +195,6 @@ export function registerVisualTools(server: McpServer) {
       },
     },
     async (args) => {
-      let runErrored = false;
       try {
         const targetPath = resolvePresentationPath(args.presentation_path);
         const presenter = resolvePresenter(args.presenter);
@@ -285,7 +283,6 @@ export function registerVisualTools(server: McpServer) {
       },
     },
     async (args) => {
-      let runErrored = false;
       try {
         const targetPath = resolvePresentationPath(args.presentation_path);
         const presenter = resolvePresenter(args.presenter);
@@ -389,8 +386,7 @@ export function registerVisualTools(server: McpServer) {
         let resolvedSrcPath = "";
         let ext = "";
 
-        let runErrored = false;
-      try {
+        try {
           const candidate = path.resolve(rawInput);
           const stat = await fs.stat(candidate);
           if (stat.isFile()) {
@@ -432,8 +428,7 @@ export function registerVisualTools(server: McpServer) {
           if (trimmed.startsWith("|") && trimmed.includes("\n|")) {
             isDataScienceDeck = true;
           } else if (trimmed.startsWith("{")) {
-            let runErrored = false;
-      try {
+            try {
               const obj = JSON.parse(trimmed);
               if (obj && (obj.models || obj.features || obj.classificationReport || obj.trainingHistory || obj.records || obj.yTrue || obj.y_true || obj.confusionMatrix)) {
                 isDataScienceDeck = true;
@@ -705,7 +700,6 @@ export function registerVisualTools(server: McpServer) {
       },
     },
     async (args) => {
-      let runErrored = false;
       try {
         const execMode = process.env.CANVA_MCP_EXECUTION_MODE || CANVA_MCP_EXECUTION_MODE || "declarative_json_only";
         const originalPath = resolvePresentationPath(args.presentation_path);
@@ -840,8 +834,7 @@ export function registerVisualTools(server: McpServer) {
         const ext = args.script_type === "python" ? "py" : "js";
         const tempScript = path.join(tempDir, `sandbox_${Date.now()}.${ext}`);
 
-        let runErrored = false;
-      try {
+        try {
           await fs.writeFile(tempScript, code, "utf-8");
           const cmd = args.script_type === "python" ? "python" : "node";
           const res = await execFileAsync(cmd, [tempScript], { timeout: 500 });

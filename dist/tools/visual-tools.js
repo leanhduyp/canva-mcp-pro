@@ -91,7 +91,6 @@ export function registerVisualTools(server) {
             idempotentHint: true,
         },
     }, async (args) => {
-        let runErrored = false;
         try {
             const targetPath = resolvePresentationPath(args.presentation_path);
             const presenter = resolvePresenter(args.presenter);
@@ -167,7 +166,6 @@ export function registerVisualTools(server) {
             idempotentHint: true,
         },
     }, async (args) => {
-        let runErrored = false;
         try {
             const targetPath = resolvePresentationPath(args.presentation_path);
             const presenter = resolvePresenter(args.presenter);
@@ -246,7 +244,6 @@ export function registerVisualTools(server) {
             idempotentHint: true,
         },
     }, async (args) => {
-        let runErrored = false;
         try {
             const targetPath = resolvePresentationPath(args.presentation_path);
             const presenter = resolvePresenter(args.presenter);
@@ -338,7 +335,6 @@ export function registerVisualTools(server) {
             let isFile = false;
             let resolvedSrcPath = "";
             let ext = "";
-            let runErrored = false;
             try {
                 const candidate = path.resolve(rawInput);
                 const stat = await fs.stat(candidate);
@@ -378,7 +374,6 @@ export function registerVisualTools(server) {
                     isDataScienceDeck = true;
                 }
                 else if (trimmed.startsWith("{")) {
-                    let runErrored = false;
                     try {
                         const obj = JSON.parse(trimmed);
                         if (obj && (obj.models || obj.features || obj.classificationReport || obj.trainingHistory || obj.records || obj.yTrue || obj.y_true || obj.confusionMatrix)) {
@@ -625,7 +620,6 @@ export function registerVisualTools(server) {
             idempotentHint: false,
         },
     }, async (args) => {
-        let runErrored = false;
         try {
             const execMode = process.env.CANVA_MCP_EXECUTION_MODE || CANVA_MCP_EXECUTION_MODE || "declarative_json_only";
             const originalPath = resolvePresentationPath(args.presentation_path);
@@ -744,7 +738,6 @@ export function registerVisualTools(server) {
             await fs.mkdir(tempDir, { recursive: true, mode: 0o700 });
             const ext = args.script_type === "python" ? "py" : "js";
             const tempScript = path.join(tempDir, `sandbox_${Date.now()}.${ext}`);
-            let runErrored = false;
             try {
                 await fs.writeFile(tempScript, code, "utf-8");
                 const cmd = args.script_type === "python" ? "python" : "node";
