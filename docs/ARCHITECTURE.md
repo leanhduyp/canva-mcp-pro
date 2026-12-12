@@ -19,12 +19,13 @@ Canva MCP Pro v4.0.0 separates **local deterministic presentation engineering** 
 │  │                session isolation, TTL & disk quota manager             │
 │  ├─ storage/      File locking, SHA-256 verification, atomic writes,      │
 │  │                backups & transaction rollback                          │
-│  ├─ design/       Design tokens, 57+ WCAG-audited palettes, font stacks   │
+│  ├─ design/       13 Design Styles, 45 WCAG AA palettes (+ aliases),    │
+│  │                centralized design tokens, anti-slop rules              │
 │  ├─ engine/       Layout Planner, Geometry Engine, Data Science Engine,   │
 │  │                Visual Feedback Loop (max 3 auto-repair rounds)         │
 │  ├─ canva/        OAuth 2.0 PKCE + Token Store + Refresh Rotation,        │
 │  │                LiveCanvaClient vs MockCanvaClient, Async Job Poller    │
-│  └─ tools/        21 legacy tools (backward-compatible) + presentation_*  │
+│  └─ tools/        37 MCP tools (21 canva_* + 16 presentation_*)           │
 └──────────────┬───────────────────────────────────────┬────────────────────┘
                │ JSON via stdin / temp data file       │ HTTPS + OAuth 2.0 Bearer
 ┌──────────────▼──────────────────┐     ┌──────────────▼────────────────────┐
@@ -68,7 +69,7 @@ Structured Content
 4. Style Engine
   │  - Centralized Design Tokens (palettes, typography scale, spacing, radii)
   │  - WCAG contrast checks (>= 4.5:1 text, >= 3.0:1 UI accents)
-  │  - Cross-platform Vietnamese font stack (Be Vietnam Pro / Noto Sans / Arial)
+  │  - Cross-platform Vietnamese font stack (os.scandir cache + fallbacks)
   ▼
 5. PPTX Renderer (python-pptx)
   │  - Reads JSON payload via stdin / secure temp JSON file (zero code interpolation)
@@ -115,4 +116,4 @@ Based strictly on the official Canva REST API v1 OpenAPI specification (`https:/
    - Acquire advisory file lock per presentation path.
    - Render into a temporary `.pptx.tmp.<pid>` file, verify by reopening with `python-pptx`, and atomically swap (`fs.rename`), rolling back from backup on error.
 3. **True Preview Mode**: `preview_mode = true` renders into an isolated temporary preview path/sandbox, computes diff/plan + SHA-256 guard, never touches the original `.pptx`, and never calls Canva write endpoints (`POST` comments, imports, edits).
-4. **Workspace Path & PII Guard**: Restrict filesystem operations to configured allowed roots (`ALLOWED_WORKSPACE_DIRS` or explicit CWD/temp session dirs); sanitize logs and optional MCP responses via PII redactor; treat external comments strictly as untrusted data.
+4. **Workspace Path & PII Guard**: Restrict filesystem operations to `CANVA_MCP_ALLOWED_WORKSPACES` with symlink realpath resolution and 50 MB size cap; sanitize logs and MCP responses via PII/secret redactor; block auto-execution on untrusted remote Canva comments.
