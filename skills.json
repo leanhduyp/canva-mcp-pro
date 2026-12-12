@@ -1,8 +1,8 @@
 {
   "$schema": "https://skills.sh/schema/v1/skills.json",
   "name": "canva-mcp-pro",
-  "version": "4.0.0-alpha.1",
-  "description": "Presentation Architecture & Canva Connect Skills Suite",
+  "version": "4.0.0",
+  "description": "Presentation Architecture, Data Science Automation, Visual QA & Canva Connect Skills Suite",
   "author": "Canva MCP Pro Contributors",
   "license": "MIT",
   "homepage": "https://github.com/leanhduyp/canva-mcp-pro",
@@ -14,80 +14,149 @@
     {
       "id": "canva-deck-builder",
       "name": "Canva Presentation Deck Builder",
-      "version": "3.1.0",
+      "version": "4.0.0",
       "path": "skills/canva-deck-builder/SKILL.md",
-      "description": "Kiến trúc sư xây dựng toàn bộ slide thuyết trình doanh nghiệp chuẩn Taste-Skill và vector độc lập 16:9.",
-      "triggers": [
-        "tạo slide",
-        "generate deck",
-        "presentation",
-        "thuyết trình",
-        "slide doanh nghiệp",
-        "báo cáo đề tài"
-      ],
+      "description": "Build multi-slide OOXML presentations across 25 layouts, 13 design styles, 45 WCAG palettes, and 10-point Visual QA.",
+      "triggers": ["tạo slide", "generate deck", "presentation", "thuyết trình", "dựng bộ slide"],
       "toolsRequired": [
-        "canva_add_kpi_dashboard",
-        "canva_add_card_comparison",
-        "canva_add_split_architecture",
+        "presentation_generate_from_outline",
         "canva_add_tasteful_slide",
-        "canva_add_process_timeline",
-        "canva_add_swot_matrix",
-        "canva_add_team_grid"
+        "presentation_validate",
+        "presentation_render_preview",
+        "canva_export_slide_thumbnail"
       ]
     },
     {
       "id": "canva-brand-auditor",
       "name": "Canva Brand & Taste Auditor",
-      "version": "3.1.0",
+      "version": "4.0.0",
       "path": "skills/canva-brand-auditor/SKILL.md",
-      "description": "Kiểm định chất lượng thương hiệu, tương phản màu sắc, cỡ chữ >= 24pt và bài trừ hoàn toàn từ ngữ vô nghĩa (AI slop).",
-      "triggers": [
-        "kiểm tra slide",
-        "audit deck",
-        "brand audit",
-        "taste check",
-        "đo điểm thẩm mỹ"
-      ],
+      "description": "Audit deck typography hierarchy, WCAG contrast, AI slop copy, geometric overlaps, and apply preview-safe fixes.",
+      "triggers": ["kiểm tra slide", "audit deck", "brand audit", "taste check", "tràn chữ"],
       "toolsRequired": [
         "canva_audit_entire_deck",
+        "presentation_validate",
         "canva_validate_slide_copy",
-        "canva_list_taste_palettes"
+        "canva_list_taste_palettes",
+        "canva_auto_fix_from_comment"
       ]
     },
     {
       "id": "canva-kpi-dashboard",
       "name": "Canva KPI & Metrics Dashboard Designer",
-      "version": "3.1.0",
+      "version": "4.0.0",
       "path": "skills/canva-kpi-dashboard/SKILL.md",
-      "description": "Thiết kế slide Dashboard đo lường chỉ số tài chính/kỹ thuật với số liệu Hero 56pt và lưới thẻ dữ liệu sắc nét.",
-      "triggers": [
-        "kpi",
-        "dashboard",
-        "chỉ số",
-        "metrics",
-        "doanh thu",
-        "tài chính"
-      ],
+      "description": "Create KPI dashboard slides preserving zero, false, negative, and missing (N/A) metrics without falsy fallbacks.",
+      "triggers": ["kpi", "dashboard", "chỉ số", "metrics", "sla", "doanh thu"],
       "toolsRequired": [
         "canva_add_kpi_dashboard",
-        "canva_list_taste_palettes"
+        "canva_generate_deck_from_data",
+        "canva_list_taste_palettes",
+        "presentation_validate"
       ]
     },
     {
       "id": "canva-swot-analyst",
       "name": "Canva SWOT Strategic Matrix Analyst",
-      "version": "3.1.0",
+      "version": "4.0.0",
       "path": "skills/canva-swot-analyst/SKILL.md",
-      "description": "Xây dựng ma trận phân tích chiến lược SWOT 4 góc phần tử chuẩn màu pastel doanh nghiệp và takeaway định hướng.",
-      "triggers": [
-        "swot",
-        "ma trận swot",
-        "phân tích điểm mạnh điểm yếu",
-        "chiến lược"
-      ],
+      "description": "Build balanced 2x2 SWOT matrix slides with adaptive typography and Vietnamese/English support.",
+      "triggers": ["swot", "ma trận swot", "điểm mạnh điểm yếu", "chiến lược"],
       "toolsRequired": [
         "canva_add_swot_matrix",
-        "canva_list_taste_palettes"
+        "canva_generate_deck_from_data",
+        "canva_validate_slide_copy",
+        "presentation_validate"
+      ]
+    },
+    {
+      "id": "academic-presentation",
+      "name": "Academic Research & Thesis Presentation Architect",
+      "version": "4.0.0",
+      "path": "skills/academic-presentation/SKILL.md",
+      "description": "Structure university thesis defenses, conference talks, and Vietnamese/English research decks with methodology and references.",
+      "triggers": ["khóa luận", "luận văn", "nghiên cứu khoa học", "thesis", "academic", "hội nghị"],
+      "toolsRequired": [
+        "presentation_generate_from_outline",
+        "presentation_apply_theme",
+        "canva_validate_slide_copy",
+        "presentation_validate",
+        "presentation_export"
+      ]
+    },
+    {
+      "id": "data-science-presentation",
+      "name": "Data Science Presentation Engine",
+      "version": "4.0.0",
+      "path": "skills/data-science-presentation/SKILL.md",
+      "description": "Transform CSV, JSON, XLSX, Parquet, or Markdown datasets into verified multi-slide ML/EDA presentations without metric fabrication.",
+      "triggers": ["data science", "eda", "confusion matrix", "roc", "csv", "parquet", "hồi quy", "phân loại"],
+      "toolsRequired": [
+        "presentation_generate_from_dataset",
+        "canva_generate_deck_from_data",
+        "canva_add_tasteful_slide",
+        "presentation_validate",
+        "presentation_export"
+      ]
+    },
+    {
+      "id": "research-paper-to-slides",
+      "name": "Research Paper to Slides Distiller",
+      "version": "4.0.0",
+      "path": "skills/research-paper-to-slides/SKILL.md",
+      "description": "Convert scientific papers and technical manuscripts into varied, concise seminar slides preserving original citations and limitations.",
+      "triggers": ["tóm tắt bài báo", "paper to slides", "journal club", "seminar", "nghiên cứu"],
+      "toolsRequired": [
+        "presentation_generate_from_outline",
+        "canva_validate_slide_copy",
+        "presentation_validate",
+        "presentation_export"
+      ]
+    },
+    {
+      "id": "presentation-visual-review",
+      "name": "Presentation Visual Review & QA Loop",
+      "version": "4.0.0",
+      "path": "skills/presentation-visual-review/SKILL.md",
+      "description": "Render slides via PowerPoint COM / LibreOffice + PyMuPDF, execute the 10-check Visual QA audit, and run up to 3 auto-repair rounds.",
+      "triggers": ["visual review", "visual qa", "contact sheet", "xuất ảnh slide", "sửa tràn chữ"],
+      "toolsRequired": [
+        "presentation_backup",
+        "canva_export_slide_thumbnail",
+        "presentation_render_preview",
+        "presentation_export",
+        "presentation_get_slide",
+        "presentation_update_element"
+      ]
+    },
+    {
+      "id": "presentation-storytelling",
+      "name": "Presentation Narrative & Storytelling Architect",
+      "version": "4.0.0",
+      "path": "skills/presentation-storytelling/SKILL.md",
+      "description": "Design varied, non-monotonous executive and pitch narratives using action titles and zero AI slop.",
+      "triggers": ["storytelling", "mạch trình bày", "pitch deck", "ban giám đốc", "narrative"],
+      "toolsRequired": [
+        "presentation_generate_from_outline",
+        "canva_validate_slide_copy",
+        "presentation_move_slide",
+        "presentation_export"
+      ]
+    },
+    {
+      "id": "presentation-redesign",
+      "name": "Presentation Redesign & Safe Refactoring",
+      "version": "4.0.0",
+      "path": "skills/presentation-redesign/SKILL.md",
+      "description": "Safely modernize existing PPTX decks with SHA-256 backups, WCAG themes, preview_mode checks, and targeted shape updates.",
+      "triggers": ["redesign", "cải tạo slide", "làm đẹp slide cũ", "đổi theme", "refactor pptx"],
+      "toolsRequired": [
+        "presentation_backup",
+        "presentation_restore",
+        "presentation_apply_theme",
+        "presentation_update_element",
+        "canva_execute_layout_script",
+        "presentation_validate"
       ]
     }
   ]
