@@ -50,6 +50,9 @@ export async function runPythonEngine<T = any>(
   payload: Record<string, unknown>,
   options: PythonRunOptions = {}
 ): Promise<T> {
+  if (options.signal?.aborted) {
+    throw new Error(`CANCELLED: Python engine command '${command}' was cancelled before start.`);
+  }
   const pythonBin = process.env.PYTHON_BIN || "python";
   const timeoutMs = options.timeoutMs ?? 60_000;
   const env = buildSanitizedPythonEnv();

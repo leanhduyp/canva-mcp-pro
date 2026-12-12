@@ -1,4 +1,4 @@
-"""Command-line JSON bridge for the modular Canva MCP Pro Python engine."""
+"""Command-line JSON bridge for the modular Canva MCP Pro Python engine (with lazy module dispatch)."""
 
 from __future__ import annotations
 
@@ -6,22 +6,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any
-
-from .auditor import audit_deck
-from .datascience import generate_datascience_deck
-from .core.io_utils import (
-    atomic_save_pptx,
-    deck_file_lock,
-    ensure_slide,
-    open_or_create_presentation,
-    restore_backup,
-)
-from .declarative.ops import execute_declarative_operations
-from .layouts import ALL_LAYOUT_BUILDERS
-from .pipeline import run_presentation_pipeline
-from .render.renderer import render_all_slides, render_slide_to_png
-from .render.visual_qa import render_and_verify_with_feedback
+from typing import Any, Callable
 
 
 def _load_payload(input_file: str | None) -> dict[str, Any]:
@@ -36,6 +21,9 @@ def _load_payload(input_file: str | None) -> dict[str, Any]:
 
 def handle_build_slide(payload: dict[str, Any]) -> dict[str, Any]:
     """Build or replace one layout slide atomically with advisory locking and backup."""
+    from .core.io_utils import atomic_save_pptx, deck_file_lock, ensure_slide, open_or_create_presentation
+    from .layouts import ALL_LAYOUT_BUILDERS
+
     layout_type = payload.get("layoutType")
     if layout_type not in ALL_LAYOUT_BUILDERS:
         raise ValueError(f"Unsupported layoutType '{layout_type}'.")
@@ -60,6 +48,9 @@ def handle_build_slide(payload: dict[str, Any]) -> dict[str, Any]:
 
 def handle_build_batch(payload: dict[str, Any]) -> dict[str, Any]:
     """Open presentation once, render multiple slides in a single transaction, and save atomically."""
+    from .core.io_utils import atomic_save_pptx, deck_file_lock, ensure_slide, open_or_create_presentation
+    from .layouts import ALL_LAYOUT_BUILDERS
+
     ppt_path = payload.get("presentationPath")
     if not ppt_path:
         raise ValueError("presentationPath is required.")
@@ -89,6 +80,8 @@ def handle_build_batch(payload: dict[str, Any]) -> dict[str, Any]:
 
 def handle_trim_slides(payload: dict[str, Any]) -> dict[str, Any]:
     """Trim slides beyond maxSlides atomically."""
+    from .core.io_utils import atomic_save_pptx, deck_file_lock, open_or_create_presentation
+
     ppt_path = payload.get("presentationPath")
     if not ppt_path:
         raise ValueError("presentationPath is required.")
@@ -110,6 +103,8 @@ def handle_trim_slides(payload: dict[str, Any]) -> dict[str, Any]:
 
 def handle_restore_backup(payload: dict[str, Any]) -> dict[str, Any]:
     """Restore a presentation from backup safely under lock."""
+    from .core.io_utils import deck_file_lock, restore_backup
+
     ppt_path = payload.get("presentationPath")
     backup_path = payload.get("backupPath")
     if not ppt_path or not backup_path:
@@ -125,6 +120,8 @@ def handle_restore_backup(payload: dict[str, Any]) -> dict[str, Any]:
 
 def handle_audit_deck(payload: dict[str, Any]) -> dict[str, Any]:
     """Audit a presentation deck without modifying it."""
+    from .auditor import audit_deck
+
     ppt_path = payload.get("presentationPath")
     if not ppt_path:
         raise ValueError("presentationPath is required.")
@@ -141,6 +138,8 @@ def handle_audit_deck(payload: dict[str, Any]) -> dict[str, Any]:
 
 def handle_render_slide(payload: dict[str, Any]) -> dict[str, Any]:
     """Render a presentation slide to PNG via LibreOffice headless + PyMuPDF/Poppler."""
+    from .render.renderer import render_slide_to_png
+
     ppt_path = payload.get("presentationPath")
     out_path = payload.get("outputPath")
     if not ppt_path or not out_path:
@@ -156,6 +155,8 @@ def handle_render_slide(payload: dict[str, Any]) -> dict[str, Any]:
 
 def handle_render_all_slides(payload: dict[str, Any]) -> dict[str, Any]:
     """Render all slides in a deck to PNGs (+ optional PDF and contact sheet) in one LibreOffice pass."""
+    from .render.renderer import render_all_slides
+
     ppt_path = payload.get("presentationPath")
     out_dir = payload.get("outputDir")
     if not ppt_path or not out_dir:
@@ -173,6 +174,8 @@ def handle_render_all_slides(payload: dict[str, Any]) -> dict[str, Any]:
 
 def handle_visual_qa_render(payload: dict[str, Any]) -> dict[str, Any]:
     """Render a slide, inspect 10 visual quality checks, and auto-repair up to 3 rounds."""
+    from .render.visual_qa import render_and_verify_with_feedback
+
     ppt_path = payload.get("presentationPath")
     out_path = payload.get("outputPath")
     if not ppt_path or not out_path:
@@ -188,19 +191,65 @@ def handle_visual_qa_render(payload: dict[str, Any]) -> dict[str, Any]:
     )
 
 
-COMMANDS = {
-    "build_slide": handle_build_slide,
-    "build_batch": handle_build_batch,
-    "run_pipeline": run_presentation_pipeline,
-    "generate_datascience_deck": generate_datascience_deck,
-    "declarative_ops": execute_declarative_operations,
-    "trim_slides": handle_trim_slides,
-    "restore_backup": handle_restore_backup,
-    "audit_deck": handle_audit_deck,
-    "render_slide": handle_render_slide,
-    "render_all_slides": handle_render_all_slides,
-    "visual_qa_render": handle_visual_qa_render,
-}
+def _dispatch_command(command: str, payload: dict[str, Any]) -> dict[str, Any]:
+    if command == "build_slide":
+        return handle_build_slide(payload)
+    if command == "build_batch":
+        return handle_build_batch(payload)
+    if command == "run_pipeline":
+        from .pipeline import run_presentation_pipeline
+
+        return run_presentation_pipeline(payload)
+    if command == "generate_datascience_deck":
+        from .datascience import generate_datascience_deck
+
+        return generate_datascience_deck(payload)
+    if command == "declarative_ops":
+        from .declarative.ops import execute_declarative_operations
+
+        return execute_declarative_operations(payload)
+    if command == "trim_slides":
+        return handle_trim_slides(payload)
+    if command == "restore_backup":
+        return handle_restore_backup(payload)
+    if command == "audit_deck":
+        return handle_audit_deck(payload)
+    if command == "render_slide":
+        return handle_render_slide(payload)
+    if command == "render_all_slides":
+        return handle_render_all_slides(payload)
+    if command == "visual_qa_render":
+        return handle_visual_qa_render(payload)
+    from .presentation_ops import PRESENTATION_COMMANDS
+
+    return PRESENTATION_COMMANDS[command](payload)
+
+
+SUPPORTED_COMMANDS = (
+    "build_slide",
+    "build_batch",
+    "run_pipeline",
+    "generate_datascience_deck",
+    "declarative_ops",
+    "trim_slides",
+    "restore_backup",
+    "audit_deck",
+    "render_slide",
+    "render_all_slides",
+    "visual_qa_render",
+    "presentation_create",
+    "presentation_open",
+    "presentation_list_slides",
+    "presentation_get_slide",
+    "presentation_duplicate_slide",
+    "presentation_move_slide",
+    "presentation_delete_slide",
+    "presentation_apply_theme",
+    "presentation_validate",
+    "presentation_backup",
+    "presentation_export_pptx",
+    "presentation_update_element",
+)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -210,13 +259,13 @@ def main(argv: list[str] | None = None) -> int:
         sys.stderr.reconfigure(encoding="utf-8")
 
     parser = argparse.ArgumentParser(description="Canva MCP Pro Python Engine CLI")
-    parser.add_argument("--command", required=True, choices=sorted(COMMANDS.keys()))
+    parser.add_argument("--command", required=True, choices=sorted(SUPPORTED_COMMANDS))
     parser.add_argument("--input", required=False, help="Optional JSON input file path (defaults to stdin)")
     args = parser.parse_args(argv)
 
     try:
         payload = _load_payload(args.input)
-        result = COMMANDS[args.command](payload)
+        result = _dispatch_command(args.command, payload)
         print(json.dumps(result, ensure_ascii=False))
         return 0
     except Exception as exc:

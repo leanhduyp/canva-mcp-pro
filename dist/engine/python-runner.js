@@ -36,6 +36,9 @@ function buildSanitizedPythonEnv() {
  * Invoke the modular Python engine via JSON over stdin (never interpolates user data into code).
  */
 export async function runPythonEngine(command, payload, options = {}) {
+    if (options.signal?.aborted) {
+        throw new Error(`CANCELLED: Python engine command '${command}' was cancelled before start.`);
+    }
     const pythonBin = process.env.PYTHON_BIN || "python";
     const timeoutMs = options.timeoutMs ?? 60_000;
     const env = buildSanitizedPythonEnv();

@@ -47,7 +47,12 @@
 - [x] Implement 10 post-render visual QA checks (`fileExists`, `validImage`, `dimensions`, `blankSlide`, `textOverflow`, `shapeOverlap`, `outOfBounds`, `contrast`, `missingFont`, `qualityReport`)
 - [x] Implement max-3-round auto-repair + re-render verification loop (`tests/python/test_phase6_visual_qa.py` 3/3 passed with zero warnings)
 
-## Phase 7 — MCP Architecture (In Progress)
+## Phase 7 — MCP Architecture (Completed)
+- [x] Standardize all tools with `inputSchema`, `outputSchema`, `structuredContent`, error codes, annotations, `AbortSignal` cancellation, and `notifications/progress`
+- [x] Preserve 21 `canva_*` tools + implement all 16 `presentation_*` tools (`create`, `open`, `list_slides`, `get_slide`, `duplicate_slide`, `move_slide`, `delete_slide`, `update_element`, `apply_theme`, `generate_from_outline`, `generate_from_dataset`, `render_preview`, `validate`, `export`, `backup`, `restore`)
+- [x] Add MCP Resources (`palettes`, `design-styles`, `layouts`, `capabilities`) & Prompts + token-saving pagination/verbosity & default path-only previews (`tests/phase7-mcp-protocol.test.ts` via `@modelcontextprotocol/client` 2/2 passed)
+
+## Phase 8 — Security and Privacy (In Progress)
 - [ ] Phase 3: 25 distinct layouts + Geometry Engine + Native PPTX objects + real 14 declarative layout ops
 - [ ] Phase 4: 13 Design Styles + Design Tokens + audit/fix 57 palettes + Vietnamese cross-platform font stack
 - [ ] Phase 5: Data Science Engine (CSV/JSON/XLSX/Parquet/Markdown -> multi-slide decks & scientific charts)
