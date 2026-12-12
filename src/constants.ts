@@ -1,15 +1,13 @@
-import path from "path";
-
 export const CANVA_API_BASE_URL = "https://api.canva.com/rest/v1";
 
 export const DEFAULT_THEME = {
-  primaryColor: "#153898",      // Navy Blue
-  secondaryColor: "#00B0F0",    // Cyan Accent
-  accentColor: "#F4B400",       // Gold
-  backgroundColor: "#F8FAFC",   // Clean Slate-50
-  textColor: "#0F172A",         // High Contrast Slate-900
-  titleFont: "Bai Jamjuree Bold",
-  bodyFont: "Bai Jamjuree",
+  primaryColor: "#153898",
+  secondaryColor: "#0284C7",
+  accentColor: "#D97706",
+  backgroundColor: "#F8FAFC",
+  textColor: "#0F172A",
+  titleFont: "Calibri",
+  bodyFont: "Calibri",
   presenterFont: "Calibri",
 };
 
@@ -20,12 +18,12 @@ export const SLIDE_DIMENSIONS = {
   heightPixels: 1080,
 };
 
-export const DEFAULT_PRESENTATION_PATH =
-  process.env.DEFAULT_PRESENTATION_PATH ||
-  "C:/Users/mrduy/Documents/AI/my_quest/thuyet_trinh/Ke_Hoach_AI_Agent_Enterprise_2026.pptx";
+// Optional environment overrides — never hardcoded to personal local paths or identities.
+export const DEFAULT_PRESENTATION_PATH = process.env.DEFAULT_PRESENTATION_PATH || "";
+export const DEFAULT_PRESENTER = process.env.DEFAULT_PRESENTER || "";
 
 // ========================================================
-// Enterprise Security & Runtime Guardrails (v3.2.0)
+// Security & Runtime Guardrails
 // ========================================================
 export const CANVA_MCP_EXECUTION_MODE =
   process.env.CANVA_MCP_EXECUTION_MODE || "declarative_json_only";
@@ -36,9 +34,14 @@ export const CANVA_MCP_FORCE_COMMENT_PREVIEW =
 export const CANVA_MCP_TMP_TTL_SECONDS = parseInt(
   process.env.CANVA_MCP_TMP_TTL_SECONDS || "900",
   10
-); // Default: 900 seconds (15 mins)
+);
 
 export const CANVA_MCP_MAX_WORKSPACE_MB = parseInt(
   process.env.CANVA_MCP_MAX_WORKSPACE_MB || "50",
   10
-); // Default: 50 MB
+);
+
+export const CANVA_MCP_ALLOWED_WORKSPACES = (process.env.CANVA_MCP_ALLOWED_WORKSPACES || "")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);

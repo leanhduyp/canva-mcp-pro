@@ -25,3 +25,8 @@ Thumbs.db
 # Large binary test presentations (keep git repo light)
 *.tmp
 .tmp.driveupload/
+.pytest_cache/
+.canva-mcp-backups/
+coverage/
+scratch/
+

@@ -1,16 +1,16 @@
 # Upgrade Progress (`PROGRESS.md`)
 
 - **Branch:** `upgrade/v4.0.0` (branched from `main` @ `d39acd3`)
-- **Current Version:** `3.2.0` -> **Target Version:** `4.0.0`
+- **Current Version:** `3.2.0` -> **Target Version:** `4.0.0-alpha.1` (final target `4.0.0`)
 - **Last Updated:** 2026-12-12
 
 ## Phase Status
 
-| Phase | Name | Status | Notes |
+| Phase | Name | Status | Verification Evidence |
 | :---: | :--- | :---: | :--- |
-| 0 | Full Codebase Audit | `DONE` | Created `docs/AUDIT.md`, `docs/ARCHITECTURE.md`, `docs/UPGRADE_PLAN.md`, `docs/TEST_MATRIX.md`; reproduced `os` `NameError` (8/10 builders), no-op `declarative_json`, ignored `preview_mode`, falsy `0`, mocked Canva responses, 14 low-contrast palettes; audited Canva official `api.yml` & MCP `2026-07-28`. |
-| 1 | Critical Bug Fixes [P0] | `IN_PROGRESS` | Modular Python package, zero/null integrity, remove hardcodes, true preview mode, atomic write + backup + file lock. |
-| 2 | Real Canva API Integration [P0] | `PENDING` | |
+| 0 | Full Codebase Audit | `DONE` | Audited all files, Canva `api.yml`, MCP `2026-07-28`; reproduced v3.2.0 bugs (`51d65c4`). |
+| 1 | Critical Bug Fixes [P0] | `DONE` | Extracted `python/canva_mcp_engine/` (JSON stdin, zero interpolation); fixed `os` `NameError` across all 10 builders; preserved `0`/`false`/negatives; RFC-4180 quoted CSV parser; dynamic Confusion Matrix sample total; removed all hardcoded personal/clinical strings; real `preview_mode` with SHA-256 guard; atomic write + backup + lock + rollback + targeted `declarative_ops`; real LibreOffice/PyMuPDF rendering. Verified with `tsc --noEmit`, `npm test` (9/9), `pytest` (7/7), `--test` diagnostics. |
+| 2 | Real Canva API Integration [P0] | `IN_PROGRESS` | OAuth 2.0 PKCE + token rotation/revocation, Live vs Mock separation, real Canva endpoints & job polling, real `canva_sync_to_cloud`. |
 | 3 | Presentation Rendering Engine | `PENDING` | |
 | 4 | Professional Design System | `PENDING` | |
 | 5 | Data Science Presentation Engine | `PENDING` | |

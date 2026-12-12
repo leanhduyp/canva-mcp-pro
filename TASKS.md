@@ -9,17 +9,21 @@
 - [x] Read official MCP `2026-07-28` specification & inspect `@modelcontextprotocol/server@2.4.0`
 - [x] Create `upgrade/v4.0.0` branch and write `docs/AUDIT.md`, `docs/ARCHITECTURE.md`, `docs/UPGRADE_PLAN.md`, `docs/TEST_MATRIX.md`
 
-## Phase 1 — Critical Bug Fixes [P0] (Next)
-- [ ] Build modular Python engine `python/canva_mcp_engine/` receiving JSON via stdin/temp file (no code interpolation)
-- [ ] Fix all 10 existing `SlideEngine` builders (`buildKpiDashboard`, `buildComparisonMatrix`, `buildSplitArchitecture`, `buildPipelineSlide`, `buildConfusionMatrix`, `buildNativeChart`, `buildProcessTimeline`, `buildSwotMatrix`, `buildTeamGrid`, `buildCoverSlide`)
-- [ ] Fix data integrity: preserve `0`, `false`, negative numbers; distinguish `null`/`undefined`/`""`; remove auto-added ML metrics/clinical claims/Decision Tree fallback/`TEST SET - 10,000 MẪU`; compute Confusion Matrix total from TP+TN+FP+FN when numeric
-- [ ] Remove all hardcoded personal name (`Lê Anh Duy`), local paths (`C:/Users/mrduy/...`), demo Canva IDs (`DAHaKPDSZSI`), default slides 16/18, clinical/AI content, personal email, Antigravity brain path; isolate optional demo presets
-- [ ] Implement real `preview_mode` (write only to temp preview, zero original mutations, zero Canva writes, return diff/plan)
-- [ ] Implement atomic write, backup-before-overwrite, transaction rollback, per-deck file lock, targeted shape updates
-- [ ] Add Phase 1 real tests (Vitest/Node + Pytest) and commit Phase 1
+## Phase 1 — Critical Bug Fixes [P0] (Completed)
+- [x] Build modular Python engine `python/canva_mcp_engine/` receiving JSON via stdin/temp file (no code interpolation)
+- [x] Fix all 10 existing `SlideEngine` builders (`buildKpiDashboard`, `buildComparisonMatrix`, `buildSplitArchitecture`, `buildPipelineSlide`, `buildConfusionMatrix`, `buildNativeChart`, `buildProcessTimeline`, `buildSwotMatrix`, `buildTeamGrid`, `buildCoverSlide`)
+- [x] Fix data integrity: preserve `0`, `false`, negative numbers; distinguish `null`/`undefined`/`""`; remove auto-added ML metrics/clinical claims/Decision Tree fallback/`TEST SET - 10,000 MẪU`; compute Confusion Matrix total from TP+TN+FP+FN when numeric
+- [x] Remove all hardcoded personal name (`Lê Anh Duy`), local paths (`C:/Users/mrduy/...`), demo Canva IDs (`DAHaKPDSZSI`), default slides 16/18, clinical/AI content, personal email, Antigravity brain path; isolate optional demo presets
+- [x] Implement real `preview_mode` (write only to temp preview, zero original mutations, zero Canva writes, return diff/plan)
+- [x] Implement atomic write, backup-before-overwrite, transaction rollback, per-deck file lock, targeted shape updates
+- [x] Add Phase 1 real tests (Vitest 9/9 + Pytest 7/7) and commit Phase 1
 
-## Phase 2–14
-- [ ] Phase 2: OAuth PKCE + LiveCanvaClient / MockCanvaClient + official endpoints + `canva_sync_to_cloud` + contract tests
+## Phase 2 — Real Canva API Integration [P0] (In Progress)
+- [ ] OAuth 2.0 Authorization Code + PKCE (`S256`), `state`, refresh rotation, expiry, secure token store, revocation, scope checks
+- [ ] Split `LiveCanvaClient` vs `MockCanvaClient`; return `AUTH_REQUIRED` without token
+- [ ] Implement real Canva REST API v1 endpoints + async polling + pagination + `429 Retry-After` + backoff + timeout + cancellation + dedup
+- [ ] Upgrade `canva_sync_to_cloud` using Design Import (`POST /v1/imports`) + explicit `UNSUPPORTED_CAPABILITY` for two-way edit / nonexistent endpoints
+- [ ] Contract & error handling tests in Vitest
 - [ ] Phase 3: 25 distinct layouts + Geometry Engine + Native PPTX objects + real 14 declarative layout ops
 - [ ] Phase 4: 13 Design Styles + Design Tokens + audit/fix 57 palettes + Vietnamese cross-platform font stack
 - [ ] Phase 5: Data Science Engine (CSV/JSON/XLSX/Parquet/Markdown -> multi-slide decks & scientific charts)

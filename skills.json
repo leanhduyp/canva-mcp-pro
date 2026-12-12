@@ -1,9 +1,9 @@
 {
   "$schema": "https://skills.sh/schema/v1/skills.json",
   "name": "canva-mcp-pro",
-  "version": "3.2.0",
-  "description": "Enterprise Canva & Presentation Architecture Skills Suite",
-  "author": "Lê Anh Duy <mrduy@enterprise-ai.vn>",
+  "version": "4.0.0-alpha.1",
+  "description": "Presentation Architecture & Canva Connect Skills Suite",
+  "author": "Canva MCP Pro Contributors",
   "license": "MIT",
   "homepage": "https://github.com/leanhduyp/canva-mcp-pro",
   "repository": {

@@ -2,11 +2,13 @@ export interface SlideAuditResult {
     slideNumber: number;
     title: string;
     hasPresenterBadge: boolean;
-    presenterFound?: string;
+    presenterFound?: string | null;
     minFontSizePt: number;
     smallFontViolations: Array<{
         shapeName: string;
         fontSizePt: number;
+        expectedFloorPt?: number;
+        isDenseContext?: boolean;
         textSample: string;
     }>;
     slopDetected: string[];
@@ -33,4 +35,11 @@ export interface DeckAuditReport {
     executiveSummary: string[];
     prioritizedActionPlan: string[];
 }
-export declare function auditEntireDeck(presentationPath: string): Promise<DeckAuditReport>;
+export interface DeckAuditOptions {
+    expectedPresenter?: string;
+    requirePresenter?: boolean;
+    minBodyFontPt?: number;
+    minDenseFontPt?: number;
+    maxWordsPerSlide?: number;
+}
+export declare function auditEntireDeck(presentationPath: string, options?: DeckAuditOptions): Promise<DeckAuditReport>;

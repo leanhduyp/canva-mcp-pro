@@ -1,7 +1,7 @@
 {
   "name": "canva-mcp-pro",
-  "version": "3.2.0",
-  "description": "Enterprise Production Presentation & Canva MCP Server with 21 Tools, Standalone Vector Engine, Zero-RCE Sandbox, Vietnam PII Guard, Delimiter Breakout Protection & A2A Agent Card",
+  "version": "4.0.0-alpha.1",
+  "description": "Presentation Architect & Canva Connect MCP Server with Modular Python-pptx Engine, Data Science Automation, Visual QA Loop & Declarative Layout Operations",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -10,6 +10,7 @@
   "skills": "skills.json",
   "files": [
     "dist",
+    "python",
     "skills",
     "skills.json",
     ".well-known",
@@ -19,8 +20,10 @@
   ],
   "scripts": {
     "build": "tsc",
+    "typecheck": "tsc --noEmit",
     "start": "node dist/index.js",
-    "test": "node scripts/run_evals.js",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "diagnose": "node dist/index.js --test",
     "config": "node dist/index.js --config",
     "agent-card": "node dist/index.js --agent-card",
@@ -43,7 +46,7 @@
     "claude-desktop",
     "taste-skill"
   ],
-  "author": "Lê Anh Duy <mrduy@enterprise-ai.vn>",
+  "author": "Canva MCP Pro Contributors",
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"
@@ -53,8 +56,13 @@
     "zod": "^4.2.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@modelcontextprotocol/client": "^2.4.0",
     "@types/node": "^22.10.0",
-    "typescript": "^5.7.0"
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
   }
 }

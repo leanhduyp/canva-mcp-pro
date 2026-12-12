@@ -8,8 +8,8 @@ export interface KpiSlideConfig {
     palette?: TastePalette;
     kpiMetrics: Array<{
         label: string;
-        value: string;
-        subtext: string;
+        value: string | number;
+        subtext?: string;
         status?: "normal" | "success" | "warning" | "danger";
     }>;
     diagnosticBoxes?: Array<{
@@ -17,11 +17,13 @@ export interface KpiSlideConfig {
         body: string;
         type?: "warning" | "solution" | "insight" | "methodology";
     }>;
+    bottomTakeaway?: string;
 }
 export interface ComparisonSlideConfig {
     presentationPath: string;
     slideNumber: number;
     title: string;
+    subtitleContext?: string;
     presenter?: string;
     palette?: TastePalette;
     columns: Array<{
@@ -29,11 +31,12 @@ export interface ComparisonSlideConfig {
         isHero?: boolean;
         heroAccentColor?: string;
         paramLabel?: string;
-        paramVal: string;
-        valScore: string;
-        struct: string;
-        impact: string;
-        desc: string;
+        paramVal?: string | number;
+        scoreLabel?: string;
+        valScore?: string | number;
+        struct?: string;
+        impact?: string;
+        desc?: string;
     }>;
     bottomTakeaway?: string;
 }
@@ -41,6 +44,7 @@ export interface SplitSlideConfig {
     presentationPath: string;
     slideNumber: number;
     title: string;
+    subtitleContext?: string;
     presenter?: string;
     palette?: TastePalette;
     leftPanel: {
@@ -60,7 +64,7 @@ export interface SplitSlideConfig {
         }>;
     };
     bottomBanner?: {
-        prefix: string;
+        prefix?: string;
         content: string;
     };
 }
@@ -72,7 +76,7 @@ export interface PipelineSlideConfig {
     presenter?: string;
     palette?: TastePalette;
     steps: Array<{
-        stepNumber: string;
+        stepNumber: string | number;
         title: string;
         desc: string;
         tag?: string;
@@ -85,6 +89,7 @@ export interface ConfusionMatrixConfig {
     slideNumber: number;
     title: string;
     subtitleContext?: string;
+    matrixTitle?: string;
     presenter?: string;
     palette?: TastePalette;
     matrix: {
@@ -109,9 +114,9 @@ export interface ConfusionMatrixConfig {
             desc?: string;
         };
     };
-    metrics: Array<{
+    metrics?: Array<{
         label: string;
-        value: string;
+        value: string | number;
         subtext?: string;
         status?: "normal" | "success" | "warning";
     }>;
@@ -134,7 +139,7 @@ export interface NativeChartConfig {
         name: string;
         values: number[];
     }>;
-    sidePanel: {
+    sidePanel?: {
         header: string;
         points: Array<{
             title: string;
@@ -196,12 +201,25 @@ export interface CoverSlideConfig {
     department?: string;
     metaTags?: string[];
 }
+export interface DeclarativeOp {
+    action: "add_textbox" | "add_shape" | "add_card" | "add_metric" | "add_chart" | "add_table" | "add_image" | "add_connector" | "set_palette" | "set_font" | "move_element" | "resize_element" | "update_text" | "delete_element";
+    params: Record<string, unknown>;
+}
+export interface SlideWriteResult {
+    ok: boolean;
+    presentationPath: string;
+    slideNumber: number;
+    slideCount: number;
+    sha256: string | null;
+    backup: {
+        backupPath: string;
+        sha256: string;
+    } | null;
+    meta?: Record<string, unknown>;
+}
 export declare class SlideEngine {
-    private tempDir;
-    constructor();
-    private ensureTempDir;
-    exportThumbnail(presentationPath: string, slideNumber: number, outputPath?: string): Promise<string>;
-    private getPythonPalettePreamble;
+    exportThumbnail(presentationPath: string, slideNumber: number, outputPath?: string, sessionId?: string): Promise<string>;
+    private runLayout;
     buildKpiDashboard(config: KpiSlideConfig): Promise<string>;
     buildComparisonMatrix(config: ComparisonSlideConfig): Promise<string>;
     buildSplitArchitecture(config: SplitSlideConfig): Promise<string>;
@@ -212,5 +230,35 @@ export declare class SlideEngine {
     buildSwotMatrix(config: SwotSlideConfig): Promise<string>;
     buildTeamGrid(config: TeamGridSlideConfig): Promise<string>;
     buildCoverSlide(config: CoverSlideConfig): Promise<string>;
+    buildBatchSlides(presentationPath: string, slides: Array<Record<string, unknown> & {
+        layoutType: string;
+        slideNumber: number;
+    }>, options?: {
+        widthInches?: number;
+        heightInches?: number;
+        backup?: boolean;
+    }): Promise<Record<string, unknown>>;
+    executeDeclarativeOps(params: {
+        presentationPath: string;
+        slideNumber: number;
+        operations: DeclarativeOp[];
+        palette?: TastePalette;
+        fontName?: string;
+        backup?: boolean;
+    }): Promise<{
+        ok: boolean;
+        presentationPath: string;
+        slideNumber: number;
+        shapesBefore: number;
+        shapesAfter: number;
+        operationsAppliedCount: number;
+        appliedOperations: Array<Record<string, unknown>>;
+        sha256: string | null;
+        backup: {
+            backupPath: string;
+            sha256: string;
+        } | null;
+    }>;
     trimSlides(presentationPath: string, maxSlides?: number): Promise<void>;
+    restoreBackup(presentationPath: string, backupPath: string): Promise<void>;
 }
