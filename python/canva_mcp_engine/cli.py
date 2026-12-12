@@ -20,7 +20,8 @@ from .core.io_utils import (
 from .declarative.ops import execute_declarative_operations
 from .layouts import ALL_LAYOUT_BUILDERS
 from .pipeline import run_presentation_pipeline
-from .render.renderer import render_slide_to_png
+from .render.renderer import render_all_slides, render_slide_to_png
+from .render.visual_qa import render_and_verify_with_feedback
 
 
 def _load_payload(input_file: str | None) -> dict[str, Any]:
@@ -153,6 +154,40 @@ def handle_render_slide(payload: dict[str, Any]) -> dict[str, Any]:
     )
 
 
+def handle_render_all_slides(payload: dict[str, Any]) -> dict[str, Any]:
+    """Render all slides in a deck to PNGs (+ optional PDF and contact sheet) in one LibreOffice pass."""
+    ppt_path = payload.get("presentationPath")
+    out_dir = payload.get("outputDir")
+    if not ppt_path or not out_dir:
+        raise ValueError("Both presentationPath and outputDir are required.")
+    return render_all_slides(
+        ppt_path,
+        out_dir,
+        width=int(payload.get("width", 1920)),
+        height=int(payload.get("height", 1080)),
+        pdf_output_path=payload.get("pdfPath"),
+        contact_sheet_path=payload.get("contactSheetPath"),
+        contact_cols=int(payload.get("contactCols", 4)),
+    )
+
+
+def handle_visual_qa_render(payload: dict[str, Any]) -> dict[str, Any]:
+    """Render a slide, inspect 10 visual quality checks, and auto-repair up to 3 rounds."""
+    ppt_path = payload.get("presentationPath")
+    out_path = payload.get("outputPath")
+    if not ppt_path or not out_path:
+        raise ValueError("Both presentationPath and outputPath are required.")
+    return render_and_verify_with_feedback(
+        ppt_path,
+        int(payload.get("slideNumber", 1)),
+        out_path,
+        width=int(payload.get("width", 1920)),
+        height=int(payload.get("height", 1080)),
+        auto_repair=bool(payload.get("autoRepair", True)),
+        max_rounds=int(payload.get("maxRounds", 3)),
+    )
+
+
 COMMANDS = {
     "build_slide": handle_build_slide,
     "build_batch": handle_build_batch,
@@ -163,6 +198,8 @@ COMMANDS = {
     "restore_backup": handle_restore_backup,
     "audit_deck": handle_audit_deck,
     "render_slide": handle_render_slide,
+    "render_all_slides": handle_render_all_slides,
+    "visual_qa_render": handle_visual_qa_render,
 }
 
 

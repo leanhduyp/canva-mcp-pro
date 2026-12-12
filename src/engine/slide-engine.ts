@@ -228,6 +228,38 @@ export class SlideEngine {
     return exportSlidePng(presentationPath, slideNumber, outputPath, sessionId);
   }
 
+  async renderWithVisualFeedback(params: {
+    presentationPath: string;
+    slideNumber: number;
+    outputPath: string;
+    width?: number;
+    height?: number;
+    autoRepair?: boolean;
+    maxRounds?: number;
+  }): Promise<Record<string, unknown>> {
+    return runPythonEngine("visual_qa_render", {
+      presentationPath: params.presentationPath,
+      slideNumber: params.slideNumber,
+      outputPath: params.outputPath,
+      width: params.width ?? 1920,
+      height: params.height ?? 1080,
+      autoRepair: params.autoRepair ?? true,
+      maxRounds: params.maxRounds ?? 3,
+    });
+  }
+
+  async renderAllSlides(params: {
+    presentationPath: string;
+    outputDir: string;
+    pdfPath?: string;
+    contactSheetPath?: string;
+    width?: number;
+    height?: number;
+    contactCols?: number;
+  }): Promise<Record<string, unknown>> {
+    return runPythonEngine("render_all_slides", params);
+  }
+
   async runLayout(
     layoutType: string,
     config: Record<string, unknown> & { presentationPath: string; slideNumber: number }

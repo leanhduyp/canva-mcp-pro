@@ -219,6 +219,24 @@ export interface SlideWriteResult {
 }
 export declare class SlideEngine {
     exportThumbnail(presentationPath: string, slideNumber: number, outputPath?: string, sessionId?: string): Promise<string>;
+    renderWithVisualFeedback(params: {
+        presentationPath: string;
+        slideNumber: number;
+        outputPath: string;
+        width?: number;
+        height?: number;
+        autoRepair?: boolean;
+        maxRounds?: number;
+    }): Promise<Record<string, unknown>>;
+    renderAllSlides(params: {
+        presentationPath: string;
+        outputDir: string;
+        pdfPath?: string;
+        contactSheetPath?: string;
+        width?: number;
+        height?: number;
+        contactCols?: number;
+    }): Promise<Record<string, unknown>>;
     runLayout(layoutType: string, config: Record<string, unknown> & {
         presentationPath: string;
         slideNumber: number;

@@ -42,7 +42,12 @@
 - [x] Exact computations (overview, descriptive stats, missing values, correlation, distribution, OLS regression/scatter, confusion matrix, ROC/PR curves, feature importance, model comparison, training history, time series) with strict refusal to fabricate ROC/p-values/metrics
 - [x] Upgrade `canva_generate_deck_from_data` to build true multi-slide Data Science decks while preserving backward compatibility (`tests/python/test_phase5_datascience.py` 3/3, `tests/phase5-datascience.test.ts` 1/1)
 
-## Phase 6 — Visual Feedback Loop (In Progress)
+## Phase 6 — Visual Feedback Loop (Completed)
+- [x] Cross-platform real rendering (Windows PowerPoint COM optional + LibreOffice fallback, Linux/macOS LibreOffice + PyMuPDF/Poppler) + single-pass multi-slide PDF/PNG/contact-sheet renderer
+- [x] Implement 10 post-render visual QA checks (`fileExists`, `validImage`, `dimensions`, `blankSlide`, `textOverflow`, `shapeOverlap`, `outOfBounds`, `contrast`, `missingFont`, `qualityReport`)
+- [x] Implement max-3-round auto-repair + re-render verification loop (`tests/python/test_phase6_visual_qa.py` 3/3 passed with zero warnings)
+
+## Phase 7 — MCP Architecture (In Progress)
 - [ ] Phase 3: 25 distinct layouts + Geometry Engine + Native PPTX objects + real 14 declarative layout ops
 - [ ] Phase 4: 13 Design Styles + Design Tokens + audit/fix 57 palettes + Vietnamese cross-platform font stack
 - [ ] Phase 5: Data Science Engine (CSV/JSON/XLSX/Parquet/Markdown -> multi-slide decks & scientific charts)

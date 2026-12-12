@@ -4,6 +4,20 @@ export class SlideEngine {
     async exportThumbnail(presentationPath, slideNumber, outputPath, sessionId) {
         return exportSlidePng(presentationPath, slideNumber, outputPath, sessionId);
     }
+    async renderWithVisualFeedback(params) {
+        return runPythonEngine("visual_qa_render", {
+            presentationPath: params.presentationPath,
+            slideNumber: params.slideNumber,
+            outputPath: params.outputPath,
+            width: params.width ?? 1920,
+            height: params.height ?? 1080,
+            autoRepair: params.autoRepair ?? true,
+            maxRounds: params.maxRounds ?? 3,
+        });
+    }
+    async renderAllSlides(params) {
+        return runPythonEngine("render_all_slides", params);
+    }
     async runLayout(layoutType, config) {
         return runPythonEngine("build_slide", {
             ...config,

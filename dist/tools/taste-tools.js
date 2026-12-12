@@ -1,6 +1,8 @@
+import path from "path";
 import * as z from "zod/v4";
 import { SlideEngine } from "../engine/slide-engine.js";
 import { auditEntireDeck } from "../engine/deck-auditor.js";
+import { getArtifactDirectory } from "../utils/export-utils.js";
 import { getTastePalette, listTastePalettes, validateSlideCopy, DEFAULT_PALETTE_ID, } from "../taste/index.js";
 import { resolvePresentationPath, resolvePresenter } from "../utils/path-guard.js";
 const slideEngine = new SlideEngine();
@@ -86,11 +88,13 @@ export function registerTasteTools(server) {
     // Tool 3: canva_export_slide_thumbnail
     server.registerTool("canva_export_slide_thumbnail", {
         title: "Export Slide Thumbnail to PNG",
-        description: "Kết xuất slide thực tế từ tệp .pptx thành hình ảnh PNG (1920x1080) qua LibreOffice headless và PyMuPDF/Poppler.",
+        description: "Kết xuất slide thực tế từ tệp .pptx thành hình ảnh PNG (1920x1080) qua PowerPoint COM/LibreOffice + PyMuPDF/Poppler, kiểm tra 10 tiêu chí chất lượng hình ảnh và tự động sửa lỗi bố cục tối đa 3 vòng.",
         inputSchema: z.object({
             presentation_path: z.string().describe("Đường dẫn tệp .pptx"),
             slide_number: z.number().int().min(1).describe("Số thứ tự slide (bắt đầu từ 1)"),
             output_path: z.string().optional().describe("Đường dẫn tệp ảnh PNG đích (tùy chọn)"),
+            run_visual_qa: z.boolean().default(true).describe("Chạy kiểm tra 10 tiêu chí chất lượng sau render"),
+            auto_repair: z.boolean().default(false).describe("Tự động sửa tràn chữ/chồng lấn/tương phản (tối đa 3 vòng)"),
         }),
         annotations: {
             readOnlyHint: false,
@@ -100,6 +104,34 @@ export function registerTasteTools(server) {
     }, async (args) => {
         try {
             const targetPath = resolvePresentationPath(args.presentation_path);
+            const resolvedOut = args.output_path ||
+                path.join(getArtifactDirectory(), `${path.basename(targetPath, ".pptx")}_slide_${args.slide_number}.png`);
+            if (args.run_visual_qa) {
+                const feedback = await slideEngine.renderWithVisualFeedback({
+                    presentationPath: targetPath,
+                    slideNumber: args.slide_number,
+                    outputPath: resolvedOut,
+                    autoRepair: args.auto_repair,
+                    maxRounds: 3,
+                });
+                const outPath = String(feedback.outputPath || resolvedOut);
+                const fileUri = `file:///${outPath.replace(/\\/g, "/")}`;
+                return {
+                    content: [
+                        {
+                            type: "text",
+                            text: JSON.stringify({
+                                status: feedback.ok ? "SUCCESS" : "QUALITY_WARNINGS",
+                                message: `Rendered thumbnail for slide ${args.slide_number}.`,
+                                localPath: outPath,
+                                fileUri,
+                                markdownPreview: `![Slide ${args.slide_number}](${fileUri})`,
+                                visualFeedback: feedback,
+                            }, null, 2),
+                        },
+                    ],
+                };
+            }
             const outPath = await slideEngine.exportThumbnail(targetPath, args.slide_number, args.output_path);
             const fileUri = `file:///${outPath.replace(/\\/g, "/")}`;
             return {
