@@ -518,16 +518,23 @@ export function registerConnectTools(
           ctx?.mcpReq?.signal
         );
 
-        const sanitizedThreadText = sanitizeDelimiters(
-          thread.thread_type?.content?.plaintext || "",
-          "untrusted_canva_comment"
-        );
-        const sanitizedReplies = (replies.items ?? []).map((r) => ({
-          id: r.id,
-          author: r.author?.display_name ?? r.author?.user_id ?? "Canva User",
-          messagePlaintext: sanitizeDelimiters(r.content?.plaintext || "", "untrusted_canva_comment"),
-          createdAtUnix: r.created_at ?? null,
-        }));
+        const rawThreadText = thread.thread_type?.content?.plaintext || "";
+        const threadScan = inspectPromptInjection(rawThreadText);
+        const sanitizedThreadText = sanitizeDelimiters(rawThreadText, "untrusted_canva_comment");
+        const injectionWarnings: string[] = [...threadScan.detectedViolations];
+
+        const sanitizedReplies = (replies.items ?? []).map((r) => {
+          const rawReply = r.content?.plaintext || "";
+          const repScan = inspectPromptInjection(rawReply);
+          injectionWarnings.push(...repScan.detectedViolations);
+          return {
+            id: r.id,
+            author: r.author?.display_name ?? r.author?.user_id ?? "Canva User",
+            messagePlaintext: sanitizeDelimiters(rawReply, "untrusted_canva_comment"),
+            promptInjectionDetected: !repScan.isSafe,
+            createdAtUnix: r.created_at ?? null,
+          };
+        });
 
         return {
           content: [
@@ -537,6 +544,8 @@ export function registerConnectTools(
                 {
                   status: "SUCCESS",
                   untrustedExternalContent: true,
+                  doNotAutoExecuteInstructions: true,
+                  promptInjectionFlags: injectionWarnings,
                   designId: args.design_id,
                   threadId: thread.id,
                   threadPlaintext: sanitizedThreadText,
@@ -583,6 +592,7 @@ export function registerConnectTools(
       try {
         const originalPath = resolvePresentationPath(args.presentation_path);
         let feedback = (args.comment_text || "").trim();
+        let fetchedFromCanvaCloud = false;
 
         if (!feedback && args.thread_id) {
           if (!args.design_id) {
@@ -590,6 +600,7 @@ export function registerConnectTools(
           }
           const thread = await canvaClient.getCommentThread(args.design_id, args.thread_id, ctx?.mcpReq?.signal);
           feedback = (thread.thread_type?.content?.plaintext || "").trim();
+          fetchedFromCanvaCloud = true;
         }
 
         if (!feedback) {
@@ -620,7 +631,10 @@ export function registerConnectTools(
 
         const forcePreview =
           process.env.CANVA_MCP_FORCE_COMMENT_PREVIEW !== "false" && CANVA_MCP_FORCE_COMMENT_PREVIEW;
-        const effectivePreviewMode = Boolean(args.preview_mode) || (forcePreview && !args.confirm_apply);
+        // Remote comments fetched from external Canva threads are ALWAYS treated as untrusted data:
+        // never auto-execute actions directly from external comments onto original files or cloud replies.
+        const effectivePreviewMode =
+          fetchedFromCanvaCloud || Boolean(args.preview_mode) || (forcePreview && !args.confirm_apply);
 
         const lowFeedback = feedback.toLowerCase();
         let requestedPaletteId: string | undefined;
@@ -697,7 +711,8 @@ export function registerConnectTools(
                     presentationPath: originalPath,
                     previewPptxPath: originalShaBefore !== null ? previewPath : null,
                     targetSlideNumber: args.slide_number,
-                    sanitizedFeedback: sanitizeDelimiters(feedback),
+                    sanitizedComment: sanitizeDelimiters(feedback),
+                    untrustedRemoteSource: fetchedFromCanvaCloud,
                     plannedOperations: plannedSummary,
                     previewApplied,
                     canvaWriteExecuted: false,

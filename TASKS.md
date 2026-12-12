@@ -52,7 +52,13 @@
 - [x] Preserve 21 `canva_*` tools + implement all 16 `presentation_*` tools (`create`, `open`, `list_slides`, `get_slide`, `duplicate_slide`, `move_slide`, `delete_slide`, `update_element`, `apply_theme`, `generate_from_outline`, `generate_from_dataset`, `render_preview`, `validate`, `export`, `backup`, `restore`)
 - [x] Add MCP Resources (`palettes`, `design-styles`, `layouts`, `capabilities`) & Prompts + token-saving pagination/verbosity & default path-only previews (`tests/phase7-mcp-protocol.test.ts` via `@modelcontextprotocol/client` 2/2 passed)
 
-## Phase 8 — Security and Privacy (In Progress)
+## Phase 8 — Security and Privacy (Completed)
+- [x] Arbitrary script execution disabled by default (`CANVA_MCP_EXECUTION_MODE=declarative_json_only`) without regex blocklist claims
+- [x] Enforce workspace path containment (`CANVA_MCP_ALLOWED_WORKSPACES` + symlink realpath check), size limit, per-session temp isolation, and `finally` cleanup
+- [x] Treat external Canva comments (`thread_id`) strictly as untrusted data (zero auto-execution); mask secrets/PII via `sanitizeOutputText`
+- [x] Remove unverified GDPR/SOC2/Zero-RCE marketing claims; create `SECURITY.md` with STRIDE threat model (`tests/phase8-security.test.ts` 5/5 passed)
+
+## Phase 9 — Real Automated Testing (In Progress)
 - [ ] Phase 3: 25 distinct layouts + Geometry Engine + Native PPTX objects + real 14 declarative layout ops
 - [ ] Phase 4: 13 Design Styles + Design Tokens + audit/fix 57 palettes + Vietnamese cross-platform font stack
 - [ ] Phase 5: Data Science Engine (CSV/JSON/XLSX/Parquet/Markdown -> multi-slide decks & scientific charts)

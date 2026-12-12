@@ -5,11 +5,34 @@ import { registerTasteTools } from "./taste-tools.js";
 import { registerPresentationTools } from "./presentation-tools.js";
 import { registerResourcesAndPrompts } from "./mcp-resources-prompts.js";
 import { STANDARD_OUTPUT_SCHEMA } from "./mcp-helpers.js";
+import { sanitizeOutputText } from "../utils/pii-redactor.js";
+
+function sanitizeJsonValue(val: unknown): unknown {
+  if (typeof val === "string") {
+    return sanitizeOutputText(val);
+  }
+  if (Array.isArray(val)) {
+    return val.map((item) => sanitizeJsonValue(item));
+  }
+  if (val && typeof val === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+      // Preserve file paths unmodified unless they embed secrets
+      if (k.toLowerCase().endsWith("path") || k.toLowerCase().endsWith("uri") || k.toLowerCase().endsWith("url")) {
+        out[k] = v;
+      } else {
+        out[k] = sanitizeJsonValue(v);
+      }
+    }
+    return out;
+  }
+  return val;
+}
 
 /**
- * Install transparent MCP 2026-07-28 compliance wrapper onto server.registerTool so ALL
- * 37 tools (21 legacy canva_* + 16 presentation_*) declare an outputSchema, enforce
- * AbortSignal cancellation checks, and emit structuredContent alongside text JSON.
+ * Install transparent MCP 2026-07-28 compliance + Phase 8 privacy/redaction wrapper onto
+ * server.registerTool so ALL 37 tools declare outputSchema, enforce AbortSignal cancellation,
+ * sanitize PII/secrets on errors/responses, and emit structuredContent cleanly.
  */
 function installStandardMcpWrapper(server: McpServer) {
   const rawRegister = server.registerTool.bind(server) as (...args: any[]) => any;
@@ -35,6 +58,16 @@ function installStandardMcpWrapper(server: McpServer) {
         };
       }
       const res = await cb(args, ctx);
+      if (res?.isError && Array.isArray(res.content)) {
+        return {
+          ...res,
+          content: res.content.map((c: any) =>
+            c?.type === "text" && typeof c.text === "string"
+              ? { ...c, text: sanitizeOutputText(c.text) }
+              : c
+          ),
+        };
+      }
       if (
         res &&
         !res.isError &&
@@ -49,13 +82,23 @@ function installStandardMcpWrapper(server: McpServer) {
             if (typeof parsed.status !== "string") {
               parsed.status = "SUCCESS";
             }
+            const cleanParsed = sanitizeJsonValue(parsed) as Record<string, unknown>;
             return {
               ...res,
-              structuredContent: parsed,
+              content: [{ type: "text", text: JSON.stringify(cleanParsed, null, 2) }],
+              structuredContent: cleanParsed,
             };
           }
         } catch {
-          // Non-JSON text output left untouched
+          // Non-JSON text output sanitized inline
+          return {
+            ...res,
+            content: res.content.map((c: any) =>
+              c?.type === "text" && typeof c.text === "string"
+                ? { ...c, text: sanitizeOutputText(c.text) }
+                : c
+            ),
+          };
         }
       }
       return res;

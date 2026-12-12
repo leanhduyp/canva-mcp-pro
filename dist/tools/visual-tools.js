@@ -9,7 +9,7 @@ import { CANVA_MCP_EXECUTION_MODE } from "../constants.js";
 import { getTastePalette, DEFAULT_PALETTE_ID, validateSlideCopy, } from "../taste/index.js";
 import { parseCsvTable, formatScalarValue } from "../utils/csv-parser.js";
 import { getArtifactDirectory } from "../utils/export-utils.js";
-import { resolvePresentationPath, resolvePresenter } from "../utils/path-guard.js";
+import { assertFileSizeWithinLimit, resolvePresentationPath, resolvePresenter } from "../utils/path-guard.js";
 const execFileAsync = promisify(execFile);
 const slideEngine = new SlideEngine();
 const DECLARATIVE_ACTIONS = [
@@ -91,6 +91,7 @@ export function registerVisualTools(server) {
             idempotentHint: true,
         },
     }, async (args) => {
+        let runErrored = false;
         try {
             const targetPath = resolvePresentationPath(args.presentation_path);
             const presenter = resolvePresenter(args.presenter);
@@ -166,6 +167,7 @@ export function registerVisualTools(server) {
             idempotentHint: true,
         },
     }, async (args) => {
+        let runErrored = false;
         try {
             const targetPath = resolvePresentationPath(args.presentation_path);
             const presenter = resolvePresenter(args.presenter);
@@ -244,6 +246,7 @@ export function registerVisualTools(server) {
             idempotentHint: true,
         },
     }, async (args) => {
+        let runErrored = false;
         try {
             const targetPath = resolvePresentationPath(args.presentation_path);
             const presenter = resolvePresenter(args.presenter);
@@ -326,13 +329,16 @@ export function registerVisualTools(server) {
         },
     }, async (args) => {
         let previewCleanup = null;
+        let runErrored = false;
         try {
             const originalPath = resolvePresentationPath(args.presentation_path);
+            await assertFileSizeWithinLimit(originalPath);
             const presenter = resolvePresenter(args.presenter);
             let rawInput = args.data_source.trim();
             let isFile = false;
             let resolvedSrcPath = "";
             let ext = "";
+            let runErrored = false;
             try {
                 const candidate = path.resolve(rawInput);
                 const stat = await fs.stat(candidate);
@@ -372,6 +378,7 @@ export function registerVisualTools(server) {
                     isDataScienceDeck = true;
                 }
                 else if (trimmed.startsWith("{")) {
+                    let runErrored = false;
                     try {
                         const obj = JSON.parse(trimmed);
                         if (obj && (obj.models || obj.features || obj.classificationReport || obj.trainingHistory || obj.records || obj.yTrue || obj.y_true || obj.confusionMatrix)) {
@@ -573,6 +580,7 @@ export function registerVisualTools(server) {
             };
         }
         catch (err) {
+            runErrored = true;
             return {
                 isError: true,
                 content: [
@@ -584,8 +592,8 @@ export function registerVisualTools(server) {
             };
         }
         finally {
-            if (previewCleanup && !args.export_thumbnail) {
-                // Keep preview file only if needed or leave temp cleanup TTL to manage
+            if (previewCleanup && (runErrored || !args.preview_mode)) {
+                await fs.rm(previewCleanup, { recursive: true, force: true }).catch(() => { });
             }
         }
     });
@@ -617,6 +625,7 @@ export function registerVisualTools(server) {
             idempotentHint: false,
         },
     }, async (args) => {
+        let runErrored = false;
         try {
             const execMode = process.env.CANVA_MCP_EXECUTION_MODE || CANVA_MCP_EXECUTION_MODE || "declarative_json_only";
             const originalPath = resolvePresentationPath(args.presentation_path);
@@ -636,57 +645,71 @@ export function registerVisualTools(server) {
                 }
                 let writeTarget = originalPath;
                 const originalShaBefore = await sha256IfExists(originalPath);
-                if (args.preview_mode) {
-                    const prep = await preparePreviewCopy(originalPath);
-                    writeTarget = prep.previewPath;
-                }
-                const palette = args.palette_id ? getTastePalette(args.palette_id) : undefined;
-                const execRes = await slideEngine.executeDeclarativeOps({
-                    presentationPath: writeTarget,
-                    slideNumber: args.slide_number,
-                    operations: ops,
-                    palette,
-                    backup: !args.preview_mode,
-                });
-                const originalShaAfter = await sha256IfExists(originalPath);
-                let thumbnailInfo = null;
-                if (args.export_thumbnail) {
-                    const outPath = await slideEngine.exportThumbnail(writeTarget, args.slide_number);
-                    const fileUri = `file:///${outPath.replace(/\\/g, "/")}`;
-                    thumbnailInfo = {
-                        localPath: outPath,
-                        fileUri,
-                        markdownPreview: `![Slide ${args.slide_number}](${fileUri})`,
+                let previewDirToClean = null;
+                let previewErrored = false;
+                try {
+                    if (args.preview_mode) {
+                        const prep = await preparePreviewCopy(originalPath);
+                        writeTarget = prep.previewPath;
+                        previewDirToClean = prep.cleanupDir;
+                    }
+                    const palette = args.palette_id ? getTastePalette(args.palette_id) : undefined;
+                    const execRes = await slideEngine.executeDeclarativeOps({
+                        presentationPath: writeTarget,
+                        slideNumber: args.slide_number,
+                        operations: ops,
+                        palette,
+                        backup: !args.preview_mode,
+                    });
+                    const originalShaAfter = await sha256IfExists(originalPath);
+                    let thumbnailInfo = null;
+                    if (args.export_thumbnail) {
+                        const outPath = await slideEngine.exportThumbnail(writeTarget, args.slide_number);
+                        const fileUri = `file:///${outPath.replace(/\\/g, "/")}`;
+                        thumbnailInfo = {
+                            localPath: outPath,
+                            fileUri,
+                            markdownPreview: `![Slide ${args.slide_number}](${fileUri})`,
+                        };
+                    }
+                    return {
+                        content: [
+                            {
+                                type: "text",
+                                text: JSON.stringify({
+                                    status: args.preview_mode ? "PREVIEW_ONLY" : "SUCCESS",
+                                    previewOnly: args.preview_mode,
+                                    originalModified: args.preview_mode ? false : originalShaBefore !== originalShaAfter,
+                                    originalSha256Before: originalShaBefore,
+                                    originalSha256After: originalShaAfter,
+                                    engine: "Declarative JSON Layout Engine",
+                                    presentationPath: originalPath,
+                                    outputPath: execRes.presentationPath,
+                                    targetSlide: args.slide_number,
+                                    shapesBefore: execRes.shapesBefore,
+                                    shapesAfter: execRes.shapesAfter,
+                                    operationsAppliedCount: execRes.operationsAppliedCount,
+                                    appliedOperations: execRes.appliedOperations,
+                                    sha256: execRes.sha256,
+                                    backup: execRes.backup,
+                                    thumbnail: thumbnailInfo,
+                                }, null, 2),
+                            },
+                        ],
                     };
                 }
-                return {
-                    content: [
-                        {
-                            type: "text",
-                            text: JSON.stringify({
-                                status: args.preview_mode ? "PREVIEW_ONLY" : "SUCCESS",
-                                previewOnly: args.preview_mode,
-                                originalModified: args.preview_mode ? false : originalShaBefore !== originalShaAfter,
-                                originalSha256Before: originalShaBefore,
-                                originalSha256After: originalShaAfter,
-                                engine: "Declarative JSON Layout Engine",
-                                presentationPath: originalPath,
-                                outputPath: execRes.presentationPath,
-                                targetSlide: args.slide_number,
-                                shapesBefore: execRes.shapesBefore,
-                                shapesAfter: execRes.shapesAfter,
-                                operationsAppliedCount: execRes.operationsAppliedCount,
-                                appliedOperations: execRes.appliedOperations,
-                                sha256: execRes.sha256,
-                                backup: execRes.backup,
-                                thumbnail: thumbnailInfo,
-                            }, null, 2),
-                        },
-                    ],
-                };
+                catch (innerErr) {
+                    previewErrored = true;
+                    throw innerErr;
+                }
+                finally {
+                    if (previewDirToClean && previewErrored) {
+                        await fs.rm(previewDirToClean, { recursive: true, force: true }).catch(() => { });
+                    }
+                }
             }
-            // Branch 2: Arbitrary script execution disabled by default
-            if (execMode === "declarative_json_only") {
+            // Branch 2: Arbitrary script execution disabled by default (regex blocklist is NOT a sandbox)
+            if (execMode !== "unsafe_dev_script") {
                 return {
                     isError: true,
                     content: [
@@ -721,6 +744,7 @@ export function registerVisualTools(server) {
             await fs.mkdir(tempDir, { recursive: true, mode: 0o700 });
             const ext = args.script_type === "python" ? "py" : "js";
             const tempScript = path.join(tempDir, `sandbox_${Date.now()}.${ext}`);
+            let runErrored = false;
             try {
                 await fs.writeFile(tempScript, code, "utf-8");
                 const cmd = args.script_type === "python" ? "python" : "node";

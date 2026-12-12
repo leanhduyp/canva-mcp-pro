@@ -2,7 +2,9 @@ import fs from "fs/promises";
 import fsSync from "fs";
 import path from "path";
 import os from "os";
+import crypto from "crypto";
 import { runPythonEngine } from "../engine/python-runner.js";
+const SESSION_FALLBACK_ID = crypto.randomUUID().slice(0, 12);
 export const CANVA_MCP_TMP_TTL_SECONDS = parseInt(process.env.CANVA_MCP_TMP_TTL_SECONDS || "900", 10);
 export const CANVA_MCP_MAX_WORKSPACE_MB = parseInt(process.env.CANVA_MCP_MAX_WORKSPACE_MB || "50", 10);
 /**
@@ -74,7 +76,7 @@ export function getArtifactDirectory(sessionId) {
     if (process.env.MCP_OUTPUT_DIR) {
         return path.resolve(process.env.MCP_OUTPUT_DIR);
     }
-    return path.join(os.tmpdir(), "canva-mcp-pro", "artifacts");
+    return path.join(os.tmpdir(), "canva-mcp-pro", `session_${SESSION_FALLBACK_ID}`);
 }
 export const DEFAULT_ARTIFACT_DIR = getArtifactDirectory();
 /**
