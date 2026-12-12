@@ -9,7 +9,6 @@ import {
   CANVA_REVOKE_ENDPOINT,
   CANVA_TOKEN_ENDPOINT,
   CanvaAuthRequiredError,
-  CanvaError,
   CanvaOAuthManager,
   CanvaUnsupportedCapabilityError,
   EncryptedFileTokenStore,

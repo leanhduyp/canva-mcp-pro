@@ -1,0 +1,17 @@
+node_modules/
+.git/
+.github/
+.pytest_cache/
+**/__pycache__/
+*.pyc
+coverage/
+release/
+scratch/
+demos/
+.canva-mcp-backups/
+.env
+.env.*
+!.env.example
+*.pptx
+*.pdf
+*.png

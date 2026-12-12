@@ -67,7 +67,7 @@
 - [x] Phase 8: Security & Privacy review + `SECURITY.md` + threat model
 - [x] Phase 9: Real full test suite (Vitest 31/31 `86.34%` lines, Pytest 25/25 `87.7%` statements; zero fake pass counters)
 - [x] Phase 10: Batch single-open optimization, `os.scandir` font scan (`46x` speedup), reproducible `scripts/benchmark.mjs`, and `docs/BENCHMARK.md`
-- [ ] Phase 11: Build/lint/typecheck/Docker/MCPB/CI/client configs
+- [x] Phase 11: Build/lint/typecheck/Docker/MCPB/CI + dependency & script packaging
 - [ ] Phase 12: 10 Agent Skills
 - [ ] Phase 13: 3 real verified demos (15/10/20 slides) with visual inspection
 - [ ] Phase 14: 13 docs updated honestly without marketing exaggerations

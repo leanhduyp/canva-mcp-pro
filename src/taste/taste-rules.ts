@@ -1,5 +1,5 @@
 import { countEmojis, VIETNAMESE_SLOP_PHRASES } from "../design/anti-generic.js";
-import { TastePalette, getTastePalette, hexToRgb } from "./palettes.js";
+import { TastePalette } from "./palettes.js";
 
 export interface TypographySpec {
   fontFamily: string;

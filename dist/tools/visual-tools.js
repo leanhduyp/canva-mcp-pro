@@ -331,7 +331,7 @@ export function registerVisualTools(server) {
             const originalPath = resolvePresentationPath(args.presentation_path);
             await assertFileSizeWithinLimit(originalPath);
             const presenter = resolvePresenter(args.presenter);
-            let rawInput = args.data_source.trim();
+            const rawInput = args.data_source.trim();
             let isFile = false;
             let resolvedSrcPath = "";
             let ext = "";
@@ -780,7 +780,7 @@ function parseInputData(rawData, layoutPref, customTitle, customSubtitle, custom
             parsedJson = JSON.parse(trimmed);
         }
         catch (err) {
-            throw new Error(`VALIDATION_ERROR: Invalid JSON input (${err.message}).`);
+            throw new Error(`VALIDATION_ERROR: Invalid JSON input (${err.message}).`, { cause: err });
         }
     }
     if (parsedJson !== null) {

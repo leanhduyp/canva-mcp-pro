@@ -14,7 +14,7 @@ import { getPythonEngineRoot } from "./engine/python-runner.js";
 const execFileAsync = promisify(execFile);
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-export const SERVER_VERSION = "4.0.0-alpha.1";
+export const SERVER_VERSION = "4.0.0";
 export function createServer() {
     const server = new McpServer({
         name: "canva-mcp-pro",

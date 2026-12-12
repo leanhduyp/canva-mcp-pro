@@ -11,7 +11,6 @@ import {
   getTastePalette,
   DEFAULT_PALETTE_ID,
   validateSlideCopy,
-  PRESENTATION_TYPOGRAPHY,
 } from "../taste/index.js";
 import { parseCsvTable, formatScalarValue } from "../utils/csv-parser.js";
 import { getArtifactDirectory } from "../utils/export-utils.js";
@@ -381,7 +380,7 @@ export function registerVisualTools(server: McpServer) {
         const originalPath = resolvePresentationPath(args.presentation_path);
         await assertFileSizeWithinLimit(originalPath);
         const presenter = resolvePresenter(args.presenter);
-        let rawInput = args.data_source.trim();
+        const rawInput = args.data_source.trim();
         let isFile = false;
         let resolvedSrcPath = "";
         let ext = "";
@@ -927,7 +926,7 @@ function parseInputData(
     try {
       parsedJson = JSON.parse(trimmed);
     } catch (err: any) {
-      throw new Error(`VALIDATION_ERROR: Invalid JSON input (${err.message}).`);
+      throw new Error(`VALIDATION_ERROR: Invalid JSON input (${err.message}).`, { cause: err });
     }
   }
 

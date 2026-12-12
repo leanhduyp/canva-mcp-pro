@@ -1,6 +1,6 @@
 # ========================================================
-# Canva MCP Pro (v3.2.0 Enterprise Production Compose)
-# Fully Hardened: Read-Only Root FS, 512M Tmpfs, No-New-Privileges
+# Canva MCP Pro (v4.0.0 Hardened Production Compose)
+# Read-only root FS, 512M tmpfs workspace, no-new-privileges
 # ========================================================
 
 services:
@@ -16,8 +16,12 @@ services:
       - no-new-privileges:true
     environment:
       - NODE_ENV=production
+      - PYTHONPATH=/app/python
+      - MCP_OUTPUT_DIR=/tmp/canva-mcp-pro
+      - CANVA_MCP_ALLOWED_WORKSPACES=/tmp/canva-mcp-pro
       - CANVA_MCP_EXECUTION_MODE=declarative_json_only
       - CANVA_MCP_FORCE_COMMENT_PREVIEW=true
+      - CANVA_MCP_REDACT_PII=true
       - CANVA_MCP_TMP_TTL_SECONDS=900
       - CANVA_MCP_MAX_WORKSPACE_MB=50
       # Optional: set CANVA_ACCESS_TOKEN if connecting live to Canva Cloud
@@ -26,7 +30,7 @@ services:
       resources:
         limits:
           cpus: "1.0"
-          memory: 1024M
+          memory: 1536M
         reservations:
           cpus: "0.25"
           memory: 256M

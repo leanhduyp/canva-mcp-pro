@@ -1,7 +1,7 @@
 {
   "$schema": "https://a2a-protocol.org/schemas/v1/agent-card.json",
   "name": "canva-mcp-pro",
-  "version": "4.0.0-alpha.1",
+  "version": "4.0.0",
   "display_name": "Canva MCP Pro (Presentation Architect)",
   "description": "Modular Presentation Architect MCP Server combining local python-pptx generation, LibreOffice visual QA, and Canva Connect REST API integration.",
   "protocol_version": "0.2.0",
@@ -36,7 +36,7 @@
       "type": "mcp",
       "transport": "stdio",
       "command": "node dist/index.js",
-      "tools_count": 21
+      "tools_count": 37
     },
     {
       "type": "a2a",
@@ -60,6 +60,12 @@
     "canva-deck-builder",
     "canva-brand-auditor",
     "canva-kpi-dashboard",
-    "canva-swot-analyst"
+    "canva-swot-analyst",
+    "academic-presentation",
+    "data-science-presentation",
+    "research-paper-to-slides",
+    "presentation-visual-review",
+    "presentation-storytelling",
+    "presentation-redesign"
   ]
 }

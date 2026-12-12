@@ -15,7 +15,6 @@ import {
   CanvaOAuthManager,
   EncryptedFileTokenStore,
   LiveCanvaClient,
-  MemoryTokenStore,
   MockCanvaClient,
 } from "../src/canva/index.js";
 import { SlideEngine } from "../src/engine/slide-engine.js";
