@@ -116,22 +116,12 @@ ROLE_TYPOGRAPHY_PRESETS: dict[str, tuple[float, float]] = {
 }
 
 
-@lru_cache(maxsize=8)
-def _load_pil_font_path(font_name: str | None) -> str | None:
-    try:
-        from matplotlib import font_manager
+from .typography import find_font_ttf_path
 
-        if font_name:
-            for entry in font_manager.fontManager.ttflist:
-                if entry.name.lower() == font_name.lower() and entry.fname:
-                    return entry.fname
-        for fallback in ("DejaVu Sans", "Calibri", "Arial", "Liberation Sans", "Noto Sans"):
-            for entry in font_manager.fontManager.ttflist:
-                if entry.name.lower() == fallback.lower() and entry.fname:
-                    return entry.fname
-    except Exception:
-        pass
-    return None
+
+@lru_cache(maxsize=16)
+def _load_pil_font_path(font_name: str | None) -> str | None:
+    return find_font_ttf_path(font_name)
 
 
 def measure_text_width_pt(text: str, font_pt: float, font_name: str | None = None) -> float:

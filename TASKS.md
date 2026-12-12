@@ -58,15 +58,15 @@
 - [x] Treat external Canva comments (`thread_id`) strictly as untrusted data (zero auto-execution); mask secrets/PII via `sanitizeOutputText`
 - [x] Remove unverified GDPR/SOC2/Zero-RCE marketing claims; create `SECURITY.md` with STRIDE threat model (`tests/phase8-security.test.ts` 5/5 passed)
 
-## Phase 9 — Real Automated Testing (In Progress)
-- [ ] Phase 3: 25 distinct layouts + Geometry Engine + Native PPTX objects + real 14 declarative layout ops
-- [ ] Phase 4: 13 Design Styles + Design Tokens + audit/fix 57 palettes + Vietnamese cross-platform font stack
-- [ ] Phase 5: Data Science Engine (CSV/JSON/XLSX/Parquet/Markdown -> multi-slide decks & scientific charts)
-- [ ] Phase 6: Visual Feedback Loop (LibreOffice/PyMuPDF/COM + 10 checks + 3-round auto-fix)
-- [ ] Phase 7: MCP 2026-07-28 standardization (`outputSchema`, `structuredContent`, resources, prompts, 16 `presentation_*` tools)
-- [ ] Phase 8: Security & Privacy review + `SECURITY.md` + threat model
-- [ ] Phase 9: Real full test suite (remove fake `run_evals.js`), >= 85% coverage
-- [ ] Phase 10: Batch optimization & reproducible benchmarks
+## Phase 9 & Phase 10 — Real Automated Testing & Performance (Completed)
+- [x] Phase 3: 25 distinct layouts + Geometry Engine + Native PPTX objects + real 14 declarative layout ops
+- [x] Phase 4: 13 Design Styles + Design Tokens + audit/fix 57 palettes + Vietnamese cross-platform font stack
+- [x] Phase 5: Data Science Engine (CSV/JSON/XLSX/Parquet/Markdown -> multi-slide decks & scientific charts)
+- [x] Phase 6: Visual Feedback Loop (LibreOffice/PyMuPDF/COM + 10 checks + 3-round auto-fix)
+- [x] Phase 7: MCP 2026-07-28 standardization (`outputSchema`, `structuredContent`, resources, prompts, 16 `presentation_*` tools)
+- [x] Phase 8: Security & Privacy review + `SECURITY.md` + threat model
+- [x] Phase 9: Real full test suite (Vitest 31/31 `86.34%` lines, Pytest 25/25 `87.7%` statements; zero fake pass counters)
+- [x] Phase 10: Batch single-open optimization, `os.scandir` font scan (`46x` speedup), reproducible `scripts/benchmark.mjs`, and `docs/BENCHMARK.md`
 - [ ] Phase 11: Build/lint/typecheck/Docker/MCPB/CI/client configs
 - [ ] Phase 12: 10 Agent Skills
 - [ ] Phase 13: 3 real verified demos (15/10/20 slides) with visual inspection

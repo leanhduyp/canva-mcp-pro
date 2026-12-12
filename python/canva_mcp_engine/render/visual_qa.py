@@ -107,7 +107,7 @@ def run_slide_visual_qa(
     surface_rgb = _slide_surface_rgb(slide)
     contrast_violations: list[dict[str, Any]] = []
     missing_fonts: list[dict[str, Any]] = []
-    installed_fonts = get_installed_fonts()
+    installed_fonts = {f.lower() for f in get_installed_fonts()}
 
     for idx, sh in enumerate(slide.shapes):
         name = str(getattr(sh, "name", "") or f"shape_{idx}")
@@ -121,7 +121,7 @@ def run_slide_visual_qa(
                 if not txt.strip():
                     continue
                 fname = r.font.name or p.font.name
-                if fname and installed_fonts and fname not in installed_fonts:
+                if fname and installed_fonts and fname.lower() not in installed_fonts:
                     missing_fonts.append({"shapeName": name, "fontName": fname})
                 fg_rgb = None
                 try:
