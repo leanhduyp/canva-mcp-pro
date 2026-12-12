@@ -1,0 +1,1802 @@
+{
+  "demo": "demo3_vietnamese_research",
+  "slideCount": 20,
+  "datasetProvenance": "Real local measurements from GeometryEngine wrap_text_lines/fit_font_size saved to input_data.csv",
+  "vietnameseFontCheck": {
+    "platform": "Windows",
+    "requestedFont": "DejaVu Sans",
+    "resolvedFont": "DejaVu Sans",
+    "isInstalled": true,
+    "vietnameseGlyphRenderOk": true,
+    "platformStack": [
+      "Calibri",
+      "Segoe UI",
+      "Arial",
+      "Tahoma",
+      "Consolas"
+    ]
+  },
+  "pipelineResult": {
+    "ok": true,
+    "plannedSlideCount": 20,
+    "sha256": "118994955f2d76740e6a0d85179e2c0a5444f4f8f78d967edc89338b49a59be8"
+  },
+  "deckAudit": {
+    "ok": true,
+    "presentationPath": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\demo3_vietnamese_research.pptx",
+    "slideCount": 20,
+    "geometryFailuresCount": 0,
+    "geometryReports": [
+      {
+        "slideNumber": 1,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 2,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 5,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": [
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 01",
+            "shapeB": "TOC Row 01"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 01",
+            "shapeB": "TOC Summary Aside"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 02",
+            "shapeB": "TOC Row 02"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 03",
+            "shapeB": "TOC Row 03"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 04",
+            "shapeB": "TOC Row 04"
+          }
+        ]
+      },
+      {
+        "slideNumber": 3,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 4,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 5,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 6,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 7,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 8,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 9,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": [
+          {
+            "axis": "y",
+            "deltaIn": 0.02,
+            "shapeA": "Tier Label 1",
+            "shapeB": "Tier 1 Node 1"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.02,
+            "shapeA": "Tier Label 1",
+            "shapeB": "Tier 1 Node 2"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.02,
+            "shapeA": "Tier Label 1",
+            "shapeB": "Tier 1 Node 3"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.02,
+            "shapeA": "Tier Label 2",
+            "shapeB": "Tier 2 Node 1"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.02,
+            "shapeA": "Tier Label 2",
+            "shapeB": "Tier 2 Node 2"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.02,
+            "shapeA": "Tier Label 2",
+            "shapeB": "Tier 2 Node 3"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.02,
+            "shapeA": "Tier Label 3",
+            "shapeB": "Tier 3 Node 1"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.02,
+            "shapeA": "Tier Label 3",
+            "shapeB": "Tier 3 Node 2"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.02,
+            "shapeA": "Tier Label 3",
+            "shapeB": "Tier 3 Node 3"
+          }
+        ]
+      },
+      {
+        "slideNumber": 9,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 10,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 11,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 12,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 13,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 14,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 15,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 16,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 17,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 18,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 19,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 20,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      }
+    ],
+    "audit": {
+      "presentationPath": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\demo3_vietnamese_research.pptx",
+      "totalSlides": 20,
+      "deckScore": 98,
+      "overallStatus": "EXCELLENT",
+      "statistics": {
+        "compliantSlides": 20,
+        "slidesWithSmallFont": [],
+        "slidesWithSlop": [],
+        "slidesMissingPresenter": [],
+        "slidesLackingHardFacts": [
+          18
+        ]
+      },
+      "slides": [
+        {
+          "slideNumber": 1,
+          "title": "Chuẩn hóa Dữ liệu & Kiểm định Hình học Tự động",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 43,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 2,
+          "title": "Cấu trúc Báo cáo Nghiên cứu",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 73,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 3,
+          "title": "SECTION",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 25,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 4,
+          "title": "Những Hạn chế Phổ biến của Công cụ Sinh Slide Tự động",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 126,
+          "score": 90,
+          "status": "EXCELLENT",
+          "issues": [
+            "High word density (126 words > 120 target)."
+          ],
+          "recommendations": [
+            "Condense prose into concise structured points or split across slides."
+          ]
+        },
+        {
+          "slideNumber": 5,
+          "title": "“",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 47,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 6,
+          "title": "SECTION",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 26,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 7,
+          "title": "Phương pháp Thực nghiệm Đo kiểm Bố cục",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 93,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 8,
+          "title": "Kiến trúc Xử lý Độc lập Bốn Lớp",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 60,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 9,
+          "title": "So sánh Kiến trúc Nội suy Chuỗi và JSON Module hóa",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 21.0,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 97,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 10,
+          "title": "Chuỗi Xử lý 8 Giai đoạn Khép kín",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 39,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 11,
+          "title": "SECTION",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 25,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 12,
+          "title": "Mô tả Tập dữ liệu Thực nghiệm Hình học",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 70,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 13,
+          "title": "Phân bố Số trường hợp Tràn khung theo Phương pháp",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 50,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 14,
+          "title": "Các Chỉ số Thực nghiệm Trọng tâm",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 67,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 15,
+          "title": "Cỡ chữ Đích (pt) qua 6 Mức Mật độ Văn bản",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 22.0,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 43,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 16,
+          "title": "So sánh Ba Chiến lược Bố trí Văn bản",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 22.0,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 77,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 17,
+          "title": "Tổng hợp Kết quả & Thảo luận Chuyên sâu",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 111,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 18,
+          "title": "Đánh giá Điểm mạnh & Hạn chế Kỹ thuật",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 20.0,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": false,
+          "wordCount": 148,
+          "score": 80,
+          "status": "PASSED",
+          "issues": [
+            "No quantitative metrics or concrete numbers detected.",
+            "High word density (148 words > 120 target)."
+          ],
+          "recommendations": [
+            "Add supporting figures, counts, percentages, or units where relevant.",
+            "Condense prose into concise structured points or split across slides."
+          ]
+        },
+        {
+          "slideNumber": 19,
+          "title": "Kết luận, Hạn chế & Hướng phát triển",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 137,
+          "score": 90,
+          "status": "EXCELLENT",
+          "issues": [
+            "High word density (137 words > 120 target)."
+          ],
+          "recommendations": [
+            "Condense prose into concise structured points or split across slides."
+          ]
+        },
+        {
+          "slideNumber": 20,
+          "title": "Tài liệu Tham khảo",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 13.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 55,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        }
+      ],
+      "executiveSummary": [
+        "Scanned 20 slide(s).",
+        "Overall Deck Taste Score: 98/100.",
+        "Compliant slides (>=80): 20/20."
+      ],
+      "prioritizedActionPlan": []
+    }
+  },
+  "visualQaSummary": {
+    "totalSlides": 20,
+    "passedSlides": 20,
+    "failedSlides": []
+  },
+  "perSlideVisualQa": [
+    {
+      "slideNumber": 1,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_01.png",
+          "bytes": 36588
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 37.0,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 2,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_02.png",
+          "bytes": 61588
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 45.79,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 3,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_03.png",
+          "bytes": 27880
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 91.76,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 4,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_04.png",
+          "bytes": 80672
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 39.58,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 5,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_05.png",
+          "bytes": 30814
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 29.44,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 6,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_06.png",
+          "bytes": 31368
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 92.02,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 7,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_07.png",
+          "bytes": 64456
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 58.84,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 8,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_08.png",
+          "bytes": 89371
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 57.23,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 9,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_09.png",
+          "bytes": 78758
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 56.28,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 10,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_10.png",
+          "bytes": 57048
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 34.1,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 11,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_11.png",
+          "bytes": 29670
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 91.74,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 12,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_12.png",
+          "bytes": 65364
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 48.66,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 13,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_13.png",
+          "bytes": 50308
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 52.44,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 14,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_14.png",
+          "bytes": 69413
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 34.24,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 15,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_15.png",
+          "bytes": 55020
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 45.04,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 16,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_16.png",
+          "bytes": 58945
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 61.2,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 17,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_17.png",
+          "bytes": 70828
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 53.18,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 18,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_18.png",
+          "bytes": 99443
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 52.96,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 19,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_19.png",
+          "bytes": 70995
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 71.38,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 20,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo3_vietnamese_research\\pngs\\slide_20.png",
+          "bytes": 37935
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 25.75,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    }
+  ]
+}

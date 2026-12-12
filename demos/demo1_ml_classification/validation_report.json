@@ -1,0 +1,1336 @@
+{
+  "demo": "demo1_ml_classification",
+  "slideCount": 15,
+  "datasetProvenance": "sklearn.datasets.load_wine() (UCI Wine Archive, N=178, saved to input_data.csv)",
+  "bestModel": {
+    "name": "Logistic Regression (L2)",
+    "accuracy": 0.9944,
+    "f1": 0.9916,
+    "roc": 0.9997,
+    "ap": 0.9994
+  },
+  "confusionMatrix": {
+    "tp": 59,
+    "tn": 118,
+    "fp": 1,
+    "fn": 0,
+    "total": 178,
+    "positiveLabel": "1"
+  },
+  "classificationReport": {
+    "totalSamples": 178,
+    "accuracy": 0.9944,
+    "precision": 0.9833,
+    "recall": 1.0,
+    "specificity": 0.9916,
+    "f1Score": 0.9916
+  },
+  "pipelineResult": {
+    "ok": true,
+    "plannedSlideCount": 15,
+    "sha256": "f1ffa1089edadf5e65069e2d7e22af48571c90b4115fba5932d0ef60e2cb8b18"
+  },
+  "deckAudit": {
+    "ok": true,
+    "presentationPath": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\demo1_ml_classification.pptx",
+    "slideCount": 15,
+    "geometryFailuresCount": 0,
+    "geometryReports": [
+      {
+        "slideNumber": 1,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 2,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 6,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": [
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 01",
+            "shapeB": "TOC Row 01"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 01",
+            "shapeB": "TOC Summary Aside"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 02",
+            "shapeB": "TOC Row 02"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 03",
+            "shapeB": "TOC Row 03"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 04",
+            "shapeB": "TOC Row 04"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 05",
+            "shapeB": "TOC Row 05"
+          }
+        ]
+      },
+      {
+        "slideNumber": 3,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 4,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 5,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 6,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 7,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 8,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 9,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 10,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 11,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 12,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 13,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 14,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 15,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      }
+    ],
+    "audit": {
+      "presentationPath": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\demo1_ml_classification.pptx",
+      "totalSlides": 15,
+      "deckScore": 100,
+      "overallStatus": "EXCELLENT",
+      "statistics": {
+        "compliantSlides": 15,
+        "slidesWithSmallFont": [],
+        "slidesWithSlop": [],
+        "slidesMissingPresenter": [],
+        "slidesLackingHardFacts": []
+      },
+      "slides": [
+        {
+          "slideNumber": 1,
+          "title": "Machine Learning Classification Report",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 22,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 2,
+          "title": "Report Structure & Evaluation Scope",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 58,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 3,
+          "title": "Binary Cultivar Classification Objective",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 71,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 4,
+          "title": "Dataset Schema & Missingness Audit (UCI Wine)",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 75,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 5,
+          "title": "Class Distribution & Top Feature Summary",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 30,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 6,
+          "title": "Distribution of Key Feature: Proline Concentration",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 22,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 7,
+          "title": "Pearson Correlation Matrix (Selected Attributes)",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 21,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 8,
+          "title": "Validation Protocol & Leakage Controls",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 63,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 9,
+          "title": "End-to-End Evaluation Pipeline",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 29,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 10,
+          "title": "5-Fold Cross-Validated Classifier Comparison",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 22.0,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 44,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 11,
+          "title": "Out-of-Fold Confusion Matrix — Logistic Regression (L2)",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 22.0,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 44,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 12,
+          "title": "Out-of-Fold Receiver Operating Characteristic (ROC)",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 27,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 13,
+          "title": "Out-of-Fold Precision-Recall Curve",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 18,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 14,
+          "title": "Permutation Feature Importance (Held-Out Fold 0)",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 42,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 15,
+          "title": "Verified Findings, Limitations & Dataset Attribution",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 90,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        }
+      ],
+      "executiveSummary": [
+        "Scanned 15 slide(s).",
+        "Overall Deck Taste Score: 100/100.",
+        "Compliant slides (>=80): 15/15."
+      ],
+      "prioritizedActionPlan": []
+    }
+  },
+  "visualQaSummary": {
+    "totalSlides": 15,
+    "passedSlides": 15,
+    "failedSlides": []
+  },
+  "perSlideVisualQa": [
+    {
+      "slideNumber": 1,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_01.png",
+          "bytes": 35217
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 34.79,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 2,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_02.png",
+          "bytes": 66965
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 45.8,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 3,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_03.png",
+          "bytes": 72000
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 36.15,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 4,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_04.png",
+          "bytes": 74645
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 44.93,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 5,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_05.png",
+          "bytes": 50906
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 47.95,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 6,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_06.png",
+          "bytes": 80032
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 47.71,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 7,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_07.png",
+          "bytes": 186984
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 52.52,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 8,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_08.png",
+          "bytes": 62066
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 56.72,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 9,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_09.png",
+          "bytes": 55157
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 32.81,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 10,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_10.png",
+          "bytes": 62020
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 64.62,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 11,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_11.png",
+          "bytes": 63505
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 48.03,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 12,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_12.png",
+          "bytes": 96554
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 31.16,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 13,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_13.png",
+          "bytes": 78539
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 27.67,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 14,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_14.png",
+          "bytes": 62363
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 40.73,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 15,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo1_ml_classification\\pngs\\slide_15.png",
+          "bytes": 75222
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 70.12,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    }
+  ]
+}

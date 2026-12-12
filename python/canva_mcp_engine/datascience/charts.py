@@ -14,8 +14,27 @@ import pandas as pd
 from ..core.typography import resolve_font_name
 
 
+_MPL_RESOLVED_FONT: str | None = None
+
+
+def _get_mpl_font() -> str:
+    global _MPL_RESOLVED_FONT
+    if _MPL_RESOLVED_FONT is not None:
+        return _MPL_RESOLVED_FONT
+    from matplotlib import font_manager
+
+    mpl_names = {f.name for f in font_manager.fontManager.ttflist}
+    preferred = resolve_font_name(None, role="body")
+    for cand in (preferred, "DejaVu Sans", "Segoe UI", "Calibri", "Arial", "Liberation Sans"):
+        if cand in mpl_names:
+            _MPL_RESOLVED_FONT = cand
+            return cand
+    _MPL_RESOLVED_FONT = "DejaVu Sans"
+    return _MPL_RESOLVED_FONT
+
+
 def _setup_axes(fig, ax, surface_hex: str, ink_hex: str, muted_hex: str, title: str, xlabel: str = "", ylabel: str = "") -> None:
-    font_name = resolve_font_name(None, role="body")
+    font_name = _get_mpl_font()
     plt.rcParams["font.family"] = [font_name, "DejaVu Sans"]
     fig.patch.set_facecolor(surface_hex)
     ax.set_facecolor("#FFFFFF" if surface_hex.lower().startswith("#f") else surface_hex)

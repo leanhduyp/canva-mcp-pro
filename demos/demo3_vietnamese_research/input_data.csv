@@ -1,0 +1,19 @@
+sample_id,category,word_count,box_width_in,box_height_in,base_font_pt,adaptive_font_pt,fixed_overflow,adaptive_overflow
+M1_24pt,Tiêu đề ngắn,8,5.5,1.4,24.0,24.0,0,0
+M1_16pt,Tiêu đề ngắn,8,5.5,1.4,16.0,16.0,0,0
+M1_12pt,Tiêu đề ngắn,8,5.5,1.4,12.0,12.0,0,0
+M2_24pt,Đoạn phương pháp,21,5.2,1.5,24.0,20.0,1,0
+M2_16pt,Đoạn phương pháp,21,5.2,1.5,16.0,16.0,0,0
+M2_12pt,Đoạn phương pháp,21,5.2,1.5,12.0,12.0,0,0
+M3_24pt,Ghi chú bảng dày,26,4.6,1.3,24.0,17.0,1,0
+M3_16pt,Ghi chú bảng dày,26,4.6,1.3,16.0,16.0,0,0
+M3_12pt,Ghi chú bảng dày,26,4.6,1.3,12.0,12.0,0,0
+M4_24pt,Trích dẫn dài,21,8.0,1.1,24.0,18.5,1,0
+M4_16pt,Trích dẫn dài,21,8.0,1.1,16.0,16.0,0,0
+M4_12pt,Trích dẫn dài,21,8.0,1.1,12.0,12.0,0,0
+M5_24pt,Thẻ rất hẹp,20,3.6,1.1,24.0,14.0,1,0
+M5_16pt,Thẻ rất hẹp,20,3.6,1.1,16.0,14.0,1,0
+M5_12pt,Thẻ rất hẹp,20,3.6,1.1,12.0,12.0,0,0
+M6_24pt,Kết luận ngắn,10,5.8,1.4,24.0,24.0,0,0
+M6_16pt,Kết luận ngắn,10,5.8,1.4,16.0,16.0,0,0
+M6_12pt,Kết luận ngắn,10,5.8,1.4,12.0,12.0,0,0

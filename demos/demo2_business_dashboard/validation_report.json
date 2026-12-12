@@ -1,0 +1,952 @@
+{
+  "demo": "demo2_business_dashboard",
+  "slideCount": 10,
+  "datasetProvenance": "SYNTHETIC_DEMO_DATA — Mock SaaS B2B Operations Telemetry (For Demonstration Only)",
+  "pipelineResult": {
+    "ok": true,
+    "plannedSlideCount": 10,
+    "sha256": "cb84f43fcfe8041d941c2cf5a9ec9a6147fb9472d917b7926a0e6b97f5096299"
+  },
+  "deckAudit": {
+    "ok": true,
+    "presentationPath": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo2_business_dashboard\\demo2_business_dashboard.pptx",
+    "slideCount": 10,
+    "geometryFailuresCount": 0,
+    "geometryReports": [
+      {
+        "slideNumber": 1,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 2,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 5,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": [
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 01",
+            "shapeB": "TOC Row 01"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 01",
+            "shapeB": "TOC Summary Aside"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 02",
+            "shapeB": "TOC Row 02"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 03",
+            "shapeB": "TOC Row 03"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.04,
+            "shapeA": "TOC Number 04",
+            "shapeB": "TOC Row 04"
+          }
+        ]
+      },
+      {
+        "slideNumber": 3,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 4,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 5,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 6,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 7,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 8,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      },
+      {
+        "slideNumber": 9,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 9,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": [
+          {
+            "axis": "y",
+            "deltaIn": 0.06,
+            "shapeA": "Team Initials 1",
+            "shapeB": "Team Info 1"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.06,
+            "shapeA": "Team Initials 1",
+            "shapeB": "Team Info 2"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.06,
+            "shapeA": "Team Initials 1",
+            "shapeB": "Team Info 3"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.06,
+            "shapeA": "Team Info 1",
+            "shapeB": "Team Initials 2"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.06,
+            "shapeA": "Team Info 1",
+            "shapeB": "Team Initials 3"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.06,
+            "shapeA": "Team Initials 2",
+            "shapeB": "Team Info 2"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.06,
+            "shapeA": "Team Initials 2",
+            "shapeB": "Team Info 3"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.06,
+            "shapeA": "Team Info 2",
+            "shapeB": "Team Initials 3"
+          },
+          {
+            "axis": "y",
+            "deltaIn": 0.06,
+            "shapeA": "Team Initials 3",
+            "shapeB": "Team Info 3"
+          }
+        ]
+      },
+      {
+        "slideNumber": 10,
+        "ok": true,
+        "collisionCount": 0,
+        "overflowCount": 0,
+        "outOfBoundsCount": 0,
+        "alignmentWarningCount": 0,
+        "collisions": [],
+        "overflows": [],
+        "outOfBounds": [],
+        "alignmentWarnings": []
+      }
+    ],
+    "audit": {
+      "presentationPath": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo2_business_dashboard\\demo2_business_dashboard.pptx",
+      "totalSlides": 10,
+      "deckScore": 100,
+      "overallStatus": "EXCELLENT",
+      "statistics": {
+        "compliantSlides": 10,
+        "slidesWithSmallFont": [],
+        "slidesWithSlop": [],
+        "slidesMissingPresenter": [],
+        "slidesLackingHardFacts": []
+      },
+      "slides": [
+        {
+          "slideNumber": 1,
+          "title": "Business Performance Dashboard",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 24,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 2,
+          "title": "Executive Briefing Agenda",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 51,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 3,
+          "title": "Synthetic Headline KPIs (Zero & Missing-Safe)",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 76,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 4,
+          "title": "[SYNTHETIC] Quarterly Net ARR & P1 Incident Count",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 22.0,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 32,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 5,
+          "title": "[SYNTHETIC] Customer Segment Tier Comparison",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 22.0,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 51,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 6,
+          "title": "[SYNTHETIC] Operational Bottlenecks vs Automation Initiatives",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 21.0,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 58,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 7,
+          "title": "[SYNTHETIC] Quarterly Rollout Roadmap",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 31,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 8,
+          "title": "[SYNTHETIC] Strategic SWOT Assessment",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 20.0,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 83,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 9,
+          "title": "[SYNTHETIC] Cross-Functional Demo Roles",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 47,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        },
+        {
+          "slideNumber": 10,
+          "title": "Action Items & Synthetic Data Disclosure",
+          "hasPresenterBadge": false,
+          "presenterFound": null,
+          "minFontSizePt": 10.5,
+          "smallFontViolations": [],
+          "slopDetected": [],
+          "hasHardFact": true,
+          "wordCount": 85,
+          "score": 100,
+          "status": "EXCELLENT",
+          "issues": [],
+          "recommendations": []
+        }
+      ],
+      "executiveSummary": [
+        "Scanned 10 slide(s).",
+        "Overall Deck Taste Score: 100/100.",
+        "Compliant slides (>=80): 10/10."
+      ],
+      "prioritizedActionPlan": []
+    }
+  },
+  "visualQaSummary": {
+    "totalSlides": 10,
+    "passedSlides": 10,
+    "failedSlides": []
+  },
+  "perSlideVisualQa": [
+    {
+      "slideNumber": 1,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo2_business_dashboard\\pngs\\slide_01.png",
+          "bytes": 34161
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 34.62,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 2,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo2_business_dashboard\\pngs\\slide_02.png",
+          "bytes": 58038
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 44.75,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 3,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo2_business_dashboard\\pngs\\slide_03.png",
+          "bytes": 108993
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 41.06,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 4,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo2_business_dashboard\\pngs\\slide_04.png",
+          "bytes": 50474
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 46.02,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 5,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo2_business_dashboard\\pngs\\slide_05.png",
+          "bytes": 72327
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 52.74,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 6,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo2_business_dashboard\\pngs\\slide_06.png",
+          "bytes": 75222
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 54.2,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 7,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo2_business_dashboard\\pngs\\slide_07.png",
+          "bytes": 65599
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 37.47,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 8,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo2_business_dashboard\\pngs\\slide_08.png",
+          "bytes": 84417
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 51.46,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 9,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo2_business_dashboard\\pngs\\slide_09.png",
+          "bytes": 72741
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 40.67,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    },
+    {
+      "slideNumber": 10,
+      "pass": true,
+      "visualPass": true,
+      "checks": {
+        "fileExists": {
+          "pass": true,
+          "path": "C:\\Users\\mrduy\\.gemini\\antigravity\\scratch\\canva-mcp-pro\\demos\\demo2_business_dashboard\\pngs\\slide_10.png",
+          "bytes": 68435
+        },
+        "validImage": {
+          "pass": true
+        },
+        "dimensions": {
+          "pass": true,
+          "width": 1280,
+          "height": 720,
+          "expectedWidth": 1280,
+          "expectedHeight": 720
+        },
+        "blankSlide": {
+          "pass": true,
+          "pixelStd": 70.77,
+          "isBlank": false
+        },
+        "textOverflow": {
+          "pass": true,
+          "violations": []
+        },
+        "shapeOverlap": {
+          "pass": true,
+          "violations": []
+        },
+        "outOfBounds": {
+          "pass": true,
+          "violations": []
+        },
+        "contrast": {
+          "pass": true,
+          "violations": []
+        },
+        "missingFont": {
+          "pass": true,
+          "violations": []
+        },
+        "qualityReport": {
+          "pass": true,
+          "visualPass": true,
+          "issueCount": 0,
+          "errorCount": 0,
+          "warningCount": 0
+        }
+      },
+      "issues": []
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "provenance": "SYNTHETIC_DEMO_DATA — Mock SaaS B2B Operations Telemetry (For Demonstration Only)",
+  "period": "FY2026 Q1–Q4 (Synthetic)",
+  "headlineKpis": [
+    {
+      "label": "SYNTHETIC ARR",
+      "value": "$2.48M",
+      "subtext": "+18% YoY mock baseline",
+      "status": "success"
+    },
+    {
+      "label": "SEV-1 OUTAGES",
+      "value": 0,
+      "subtext": "Preserved exact integer zero",
+      "status": "success"
+    },
+    {
+      "label": "CHURN DELTA",
+      "value": "-4.1%",
+      "subtext": "Preserved negative reduction",
+      "status": "normal"
+    },
+    {
+      "label": "SOC AUDIT SCORE",
+      "value": "N/A",
+      "subtext": "Pending external assessor sign-off",
+      "status": "warning"
+    }
+  ],
+  "quarterlySeries": {
+    "quarters": [
+      "Q1 (Syn)",
+      "Q2 (Syn)",
+      "Q3 (Syn)",
+      "Q4 (Syn)"
+    ],
+    "netArrThousands": [
+      510,
+      585,
+      645,
+      740
+    ],
+    "p1Incidents": [
+      2,
+      1,
+      0,
+      0
+    ]
+  },
+  "tierComparison": [
+    {
+      "badge": "Starter Tier",
+      "paramVal": "$49/mo",
+      "valScore": "62% NRR",
+      "struct": "Self-serve",
+      "desc": "Automated onboarding"
+    },
+    {
+      "badge": "Growth Tier",
+      "isHero": true,
+      "paramVal": "$299/mo",
+      "valScore": "114% NRR",
+      "struct": "Guided SLA",
+      "desc": "Highest expansion share"
+    },
+    {
+      "badge": "Enterprise",
+      "paramVal": "Custom",
+      "valScore": "121% NRR",
+      "struct": "Dedicated",
+      "desc": "SSO & compliance pack"
+    }
+  ]
+}

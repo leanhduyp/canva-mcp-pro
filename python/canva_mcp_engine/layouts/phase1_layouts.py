@@ -569,7 +569,7 @@ def build_confusion_matrix(slide, prs, data: dict[str, Any]) -> dict[str, Any]:
 
     grid_x = margin_x
     grid_y = ctx["content_top_in"] + 0.05 * sy
-    avail_h = ctx["h_in"] - grid_y - (1.80 * sy if has_bottom else 0.55 * sy)
+    avail_h = ctx["h_in"] - grid_y - (1.88 * sy if has_bottom else 0.55 * sy)
     grid_w = 9.20 * sx if has_right_panel else usable_w
     gap = 0.20 * sx
     hdr_h = 0.55 * sy
@@ -761,7 +761,7 @@ def build_native_chart(slide, prs, data: dict[str, Any]) -> dict[str, Any]:
     has_bottom = is_present(data.get("bottomTakeaway"))
 
     top_c = ctx["content_top_in"] + 0.05 * sy
-    h_c = ctx["h_in"] - top_c - (1.80 * sy if has_bottom else 0.55 * sy)
+    h_c = ctx["h_in"] - top_c - (1.88 * sy if has_bottom else 0.55 * sy)
     chart_w = (10.40 * sx) if has_side else usable_w
 
     chart_data = CategoryChartData()
@@ -987,7 +987,7 @@ def build_swot_matrix(slide, prs, data: dict[str, Any]) -> dict[str, Any]:
 
     has_bottom = is_present(data.get("bottomTakeaway"))
     grid_top = ctx["content_top_in"] + 0.05 * sy
-    avail_h = ctx["h_in"] - grid_top - (1.80 * sy if has_bottom else 0.55 * sy)
+    avail_h = ctx["h_in"] - grid_top - (1.88 * sy if has_bottom else 0.55 * sy)
     gap_x = 0.40 * sx
     gap_y = 0.25 * sy
     col_w = (usable_w - gap_x) / 2.0
@@ -1106,7 +1106,7 @@ def build_team_grid(slide, prs, data: dict[str, Any]) -> dict[str, Any]:
 
     has_bottom = is_present(data.get("bottomTakeaway"))
     grid_top = ctx["content_top_in"] + 0.05 * sy
-    avail_h = ctx["h_in"] - grid_top - (1.80 * sy if has_bottom else 0.55 * sy)
+    avail_h = ctx["h_in"] - grid_top - (1.88 * sy if has_bottom else 0.55 * sy)
     col_gap = 0.40 * sx
     row_gap = 0.25 * sy if num_rows > 1 else 0.0
     card_w = (usable_w - (num_cols - 1) * col_gap) / num_cols

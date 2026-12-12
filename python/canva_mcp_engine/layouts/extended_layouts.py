@@ -632,7 +632,7 @@ def build_model_comparison(slide, prs, data: dict[str, Any]) -> dict[str, Any]:
     sx, sy = ctx["sx"], ctx["sy"]
     fonts = ctx["fonts"]
     has_bottom = is_present(data.get("bottomTakeaway"))
-    area = get_content_rect(ctx, bottom_pad_in=1.75 if has_bottom else 0.45)
+    area = get_content_rect(ctx, bottom_pad_in=1.85 if has_bottom else 0.45)
     tracker = LayoutRectTracker(ctx["w_in"], ctx["h_in"])
 
     models = data.get("models") or []
@@ -723,7 +723,7 @@ def build_feature_importance(slide, prs, data: dict[str, Any]) -> dict[str, Any]
     sx, sy = ctx["sx"], ctx["sy"]
     fonts = ctx["fonts"]
     has_bottom = is_present(data.get("bottomTakeaway"))
-    area = get_content_rect(ctx, bottom_pad_in=1.75 if has_bottom else 0.45)
+    area = get_content_rect(ctx, bottom_pad_in=1.85 if has_bottom else 0.45)
     tracker = LayoutRectTracker(ctx["w_in"], ctx["h_in"])
 
     raw_features = data.get("features") or []
@@ -1138,7 +1138,7 @@ def build_quote(slide, prs, data: dict[str, Any]) -> dict[str, Any]:
     author = format_value(data.get("author"), "")
     affiliation = format_value(data.get("affiliation") or data.get("source"), "")
 
-    mark_rect = Rect(1.8 * sx, 1.1 * sy, 1.6 * sx, 1.3 * sy, label="quote_mark")
+    mark_rect = Rect(1.8 * sx, 0.85 * sy, 1.8 * sx, 1.65 * sy, label="quote_mark")
     mark_box = slide.shapes.add_textbox(Inches(mark_rect.x), Inches(mark_rect.y), Inches(mark_rect.w), Inches(mark_rect.h))
     mark_box.name = "Quotation Mark Motif"
     tracker.add(mark_rect, check_overflow=False)
@@ -1177,7 +1177,7 @@ def build_technical_architecture(slide, prs, data: dict[str, Any]) -> dict[str, 
     sx, sy = ctx["sx"], ctx["sy"]
     fonts = ctx["fonts"]
     has_bottom = is_present(data.get("bottomTakeaway"))
-    area = get_content_rect(ctx, bottom_pad_in=1.65 if has_bottom else 0.42)
+    area = get_content_rect(ctx, bottom_pad_in=1.85 if has_bottom else 0.42)
     tracker = LayoutRectTracker(ctx["w_in"], ctx["h_in"])
 
     layers = data.get("layers") or []

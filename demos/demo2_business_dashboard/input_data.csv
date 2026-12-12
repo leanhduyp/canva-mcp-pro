@@ -1,0 +1,5 @@
+label,value,subtext,status,provenance
+SYNTHETIC ARR,$2.48M,+18% YoY mock baseline,success,SYNTHETIC_DEMO
+SEV-1 OUTAGES,0,Preserved exact integer zero,success,SYNTHETIC_DEMO
+CHURN DELTA,-4.1%,Preserved negative reduction,normal,SYNTHETIC_DEMO
+SOC AUDIT SCORE,N/A,Pending external assessor sign-off,warning,SYNTHETIC_DEMO

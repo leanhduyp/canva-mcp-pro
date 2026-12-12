@@ -69,5 +69,5 @@
 - [x] Phase 10: Batch single-open optimization, `os.scandir` font scan (`46x` speedup), reproducible `scripts/benchmark.mjs`, and `docs/BENCHMARK.md`
 - [x] Phase 11: Build/lint/typecheck/Docker/MCPB/CI + dependency & script packaging
 - [x] Phase 12: 10 Agent Skills (`canva-*` 4 upgraded + 6 new v4.0.0 skills + `skills.json` verified)
-- [ ] Phase 13: 3 real verified demos (15/10/20 slides) with visual inspection
+- [x] Phase 13: 3 real verified demos (15/10/20 slides, PPTX/PDF/PNG/contact sheets/data/scripts/QA reports + visual inspection fixes)
 - [ ] Phase 14: 13 docs updated honestly without marketing exaggerations

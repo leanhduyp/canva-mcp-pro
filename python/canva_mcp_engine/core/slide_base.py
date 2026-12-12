@@ -203,8 +203,8 @@ def add_bottom_banner(
     sy = layout_ctx["sy"]
     margin_x = layout_ctx["margin_x"]
     usable_w = layout_ctx["usable_w"]
-    banner_h = h_in if h_in is not None else 1.35 * sy
-    banner_y = y_in if y_in is not None else (layout_ctx["h_in"] - banner_h - 0.55 * sy)
+    banner_h = h_in if h_in is not None else 1.15 * sy
+    banner_y = y_in if y_in is not None else (layout_ctx["h_in"] - banner_h - 0.45 * sy)
     fonts = layout_ctx["fonts"]
 
     banner = slide.shapes.add_shape(
