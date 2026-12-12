@@ -1,0 +1,34 @@
+# Engineering Task Checklist (`TASKS.md`)
+
+## Phase 0 — Audit (Completed)
+- [x] Inspect entire repo structure & GitHub tags/releases (`v3.2.0` tag on `main`, `v3.1.0` latest GitHub release)
+- [x] Run baseline diagnostics (`--test`) and baseline `run_evals.js`
+- [x] Reproduce SlideEngine `NameError: name 'os' is not defined` across 8/10 methods
+- [x] Reproduce `declarative_json` no-op, `preview_mode` lack of guard, falsy `0`, CSV comma split, mock cloud success
+- [x] Read official Canva REST API v1 OpenAPI spec (`api.yml`) & OAuth/Scopes docs
+- [x] Read official MCP `2026-07-28` specification & inspect `@modelcontextprotocol/server@2.4.0`
+- [x] Create `upgrade/v4.0.0` branch and write `docs/AUDIT.md`, `docs/ARCHITECTURE.md`, `docs/UPGRADE_PLAN.md`, `docs/TEST_MATRIX.md`
+
+## Phase 1 — Critical Bug Fixes [P0] (Next)
+- [ ] Build modular Python engine `python/canva_mcp_engine/` receiving JSON via stdin/temp file (no code interpolation)
+- [ ] Fix all 10 existing `SlideEngine` builders (`buildKpiDashboard`, `buildComparisonMatrix`, `buildSplitArchitecture`, `buildPipelineSlide`, `buildConfusionMatrix`, `buildNativeChart`, `buildProcessTimeline`, `buildSwotMatrix`, `buildTeamGrid`, `buildCoverSlide`)
+- [ ] Fix data integrity: preserve `0`, `false`, negative numbers; distinguish `null`/`undefined`/`""`; remove auto-added ML metrics/clinical claims/Decision Tree fallback/`TEST SET - 10,000 MẪU`; compute Confusion Matrix total from TP+TN+FP+FN when numeric
+- [ ] Remove all hardcoded personal name (`Lê Anh Duy`), local paths (`C:/Users/mrduy/...`), demo Canva IDs (`DAHaKPDSZSI`), default slides 16/18, clinical/AI content, personal email, Antigravity brain path; isolate optional demo presets
+- [ ] Implement real `preview_mode` (write only to temp preview, zero original mutations, zero Canva writes, return diff/plan)
+- [ ] Implement atomic write, backup-before-overwrite, transaction rollback, per-deck file lock, targeted shape updates
+- [ ] Add Phase 1 real tests (Vitest/Node + Pytest) and commit Phase 1
+
+## Phase 2–14
+- [ ] Phase 2: OAuth PKCE + LiveCanvaClient / MockCanvaClient + official endpoints + `canva_sync_to_cloud` + contract tests
+- [ ] Phase 3: 25 distinct layouts + Geometry Engine + Native PPTX objects + real 14 declarative layout ops
+- [ ] Phase 4: 13 Design Styles + Design Tokens + audit/fix 57 palettes + Vietnamese cross-platform font stack
+- [ ] Phase 5: Data Science Engine (CSV/JSON/XLSX/Parquet/Markdown -> multi-slide decks & scientific charts)
+- [ ] Phase 6: Visual Feedback Loop (LibreOffice/PyMuPDF/COM + 10 checks + 3-round auto-fix)
+- [ ] Phase 7: MCP 2026-07-28 standardization (`outputSchema`, `structuredContent`, resources, prompts, 16 `presentation_*` tools)
+- [ ] Phase 8: Security & Privacy review + `SECURITY.md` + threat model
+- [ ] Phase 9: Real full test suite (remove fake `run_evals.js`), >= 85% coverage
+- [ ] Phase 10: Batch optimization & reproducible benchmarks
+- [ ] Phase 11: Build/lint/typecheck/Docker/MCPB/CI/client configs
+- [ ] Phase 12: 10 Agent Skills
+- [ ] Phase 13: 3 real verified demos (15/10/20 slides) with visual inspection
+- [ ] Phase 14: 13 docs updated honestly without marketing exaggerations
