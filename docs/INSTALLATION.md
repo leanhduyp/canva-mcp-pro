@@ -4,9 +4,9 @@
 
 | Dependency | Version | Purpose |
 | :--- | :--- | :--- |
-| **Node.js** | `>= 18.0.0` (verified on `v24.20.0`) | MCP server runtime & TypeScript tools |
+| **Node.js** | `>= 22.12.0` (verified on `v24.20.0`; CI runs `22` & `24`) | MCP server runtime & Vitest/ESLint tooling |
 | **Python** | `>= 3.10` (verified on `3.12.10`) | Modular `.pptx`, Data Science, Matplotlib, Visual QA engine |
-| **Python packages** | See [`requirements.txt`](../requirements.txt) | `python-pptx`, `Pillow`, `PyMuPDF`, `pandas`, `numpy`, `scipy`, `matplotlib`, `openpyxl`, `pyarrow` |
+| **Python packages** | See [`requirements.txt`](../requirements.txt) | `python-pptx`, `Pillow`, `PyMuPDF`, `pandas`, `numpy`, `scipy`, `matplotlib`, `openpyxl`, `pyarrow`, `scikit-learn` |
 | **LibreOffice (`soffice`)** | `7.x+` or `24.x` (optional for PPTX-only build; **required** for PDF/PNG export & Visual QA) | Converts `.pptx` -> `.pdf` across Windows, Linux, macOS |
 
 ---

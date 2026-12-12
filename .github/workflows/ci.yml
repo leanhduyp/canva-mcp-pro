@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [ '20', '22' ]
+        node-version: [ '22', '24' ]
 
     steps:
     - name: Checkout repository
@@ -68,5 +68,5 @@ jobs:
       run: npm test
 
     - name: Build 1-Click MCPB Package
-      if: matrix.node-version == '20'
+      if: matrix.node-version == '22'
       run: npm run package:mcpb

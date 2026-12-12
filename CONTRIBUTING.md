@@ -10,7 +10,7 @@ Thank you for contributing to **Canva MCP Pro**!
    cd canva-mcp-pro
    ```
 
-2. **Install Node.js dependencies (`>= 18.0.0`):**
+2. **Install Node.js dependencies (`>= 22.12.0`):**
    ```bash
    npm ci
    ```

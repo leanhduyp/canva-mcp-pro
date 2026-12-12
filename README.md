@@ -1,7 +1,7 @@
 # Canva MCP Pro (v4.0.0)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.12.0-brightgreen.svg)](https://nodejs.org/)
 [![Python](https://img.shields.io/badge/Python-%3E%3D3.10-blue.svg)](https://www.python.org/)
 [![MCP Spec](https://img.shields.io/badge/MCP-2026--07--28-purple.svg)](https://modelcontextprotocol.io/)
 [![CI](.github/workflows/ci.yml)](#-testing--verification)
@@ -44,7 +44,7 @@
 ## Quick Start
 
 ### Prerequisites
-- **Node.js** >= `18.0.0` (tested on `v24.20.0`)
+- **Node.js** >= `22.12.0` (tested on `v24.20.0`; CI matrix runs Node `22` and `24`)
 - **Python** >= `3.10` (tested on `3.12.10`) with packages in [`requirements.txt`](requirements.txt)
 - **LibreOffice** (`soffice`) for PDF/PNG slide rendering and Visual QA
 
