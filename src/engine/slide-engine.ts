@@ -228,7 +228,7 @@ export class SlideEngine {
     return exportSlidePng(presentationPath, slideNumber, outputPath, sessionId);
   }
 
-  private async runLayout(
+  async runLayout(
     layoutType: string,
     config: Record<string, unknown> & { presentationPath: string; slideNumber: number }
   ): Promise<SlideWriteResult> {
@@ -236,6 +236,20 @@ export class SlideEngine {
       ...config,
       layoutType,
     });
+  }
+
+  async runPipeline(spec: {
+    presentationPath: string;
+    slides: Array<Record<string, unknown> & { layoutType: string; slideNumber?: number }>;
+    widthInches?: number;
+    heightInches?: number;
+    palette?: TastePalette;
+    typography?: Record<string, unknown>;
+    backup?: boolean;
+    minBodyFontPt?: number;
+    minDenseFontPt?: number;
+  }): Promise<Record<string, unknown>> {
+    return runPythonEngine("run_pipeline", spec);
   }
 
   async buildKpiDashboard(config: KpiSlideConfig): Promise<string> {

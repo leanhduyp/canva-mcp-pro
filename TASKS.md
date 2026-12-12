@@ -25,7 +25,13 @@
 - [x] Upgrade `canva_sync_to_cloud` using Design Import (`POST /v1/imports`) + explicit `UNSUPPORTED_CAPABILITY` for two-way edit / nonexistent endpoints
 - [x] Contract & error handling tests in Vitest (`tests/phase2-canva.test.ts` 5/5 passed)
 
-## Phase 3 — Presentation Rendering Engine (In Progress)
+## Phase 3 — Presentation Rendering Engine (Completed)
+- [x] Build `GeometryEngine` (`grid_columns`, `grid_rows`, `grid_matrix`, text wrapping/measurement, `fit_font_size`, collision/overflow/OOB/alignment `LayoutRectTracker`, `plan_paginated_chunks`, `validate_rendered_slide_shapes`)
+- [x] Implement 8-stage pipeline (`pipeline.py`: Content -> Validation -> Planner -> Geometry -> Style -> PPTX -> Validator -> Export)
+- [x] Implement all 25 distinct geometric layouts (`01`..`25` + native tables/charts/connectors/aspect-fitted pictures)
+- [x] Verify all 14 `declarative_ops` and expose all 25 layouts in `canva_add_tasteful_slide` (`tests/python/test_phase3_engine.py` 4/4 passed, `tests/phase3-layouts.test.ts` 2/2 passed)
+
+## Phase 4 — Professional Design System (In Progress)
 - [ ] Phase 3: 25 distinct layouts + Geometry Engine + Native PPTX objects + real 14 declarative layout ops
 - [ ] Phase 4: 13 Design Styles + Design Tokens + audit/fix 57 palettes + Vietnamese cross-platform font stack
 - [ ] Phase 5: Data Science Engine (CSV/JSON/XLSX/Parquet/Markdown -> multi-slide decks & scientific charts)

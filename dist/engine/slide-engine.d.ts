@@ -219,7 +219,24 @@ export interface SlideWriteResult {
 }
 export declare class SlideEngine {
     exportThumbnail(presentationPath: string, slideNumber: number, outputPath?: string, sessionId?: string): Promise<string>;
-    private runLayout;
+    runLayout(layoutType: string, config: Record<string, unknown> & {
+        presentationPath: string;
+        slideNumber: number;
+    }): Promise<SlideWriteResult>;
+    runPipeline(spec: {
+        presentationPath: string;
+        slides: Array<Record<string, unknown> & {
+            layoutType: string;
+            slideNumber?: number;
+        }>;
+        widthInches?: number;
+        heightInches?: number;
+        palette?: TastePalette;
+        typography?: Record<string, unknown>;
+        backup?: boolean;
+        minBodyFontPt?: number;
+        minDenseFontPt?: number;
+    }): Promise<Record<string, unknown>>;
     buildKpiDashboard(config: KpiSlideConfig): Promise<string>;
     buildComparisonMatrix(config: ComparisonSlideConfig): Promise<string>;
     buildSplitArchitecture(config: SplitSlideConfig): Promise<string>;

@@ -17,7 +17,8 @@ from .core.io_utils import (
     restore_backup,
 )
 from .declarative.ops import execute_declarative_operations
-from .layouts.phase1_layouts import LAYOUT_BUILDERS
+from .layouts import ALL_LAYOUT_BUILDERS
+from .pipeline import run_presentation_pipeline
 from .render.renderer import render_slide_to_png
 
 
@@ -34,7 +35,7 @@ def _load_payload(input_file: str | None) -> dict[str, Any]:
 def handle_build_slide(payload: dict[str, Any]) -> dict[str, Any]:
     """Build or replace one layout slide atomically with advisory locking and backup."""
     layout_type = payload.get("layoutType")
-    if layout_type not in LAYOUT_BUILDERS:
+    if layout_type not in ALL_LAYOUT_BUILDERS:
         raise ValueError(f"Unsupported layoutType '{layout_type}'.")
 
     ppt_path = payload.get("presentationPath")
@@ -49,7 +50,7 @@ def handle_build_slide(payload: dict[str, Any]) -> dict[str, Any]:
     with deck_file_lock(ppt_path):
         prs = open_or_create_presentation(ppt_path, width_inches=width_in, height_inches=height_in)
         slide = ensure_slide(prs, slide_number)
-        meta = LAYOUT_BUILDERS[layout_type](slide, prs, payload)
+        meta = ALL_LAYOUT_BUILDERS[layout_type](slide, prs, payload)
         save_info = atomic_save_pptx(prs, ppt_path, backup=backup)
 
     return {"ok": True, "slideNumber": slide_number, "meta": meta, **save_info}
@@ -73,11 +74,11 @@ def handle_build_batch(payload: dict[str, Any]) -> dict[str, Any]:
         prs = open_or_create_presentation(ppt_path, width_inches=width_in, height_inches=height_in)
         for item in slides_spec:
             lt = item.get("layoutType")
-            if lt not in LAYOUT_BUILDERS:
+            if lt not in ALL_LAYOUT_BUILDERS:
                 raise ValueError(f"Unsupported layoutType '{lt}'.")
             sn = int(item.get("slideNumber", 1))
             slide = ensure_slide(prs, sn)
-            meta = LAYOUT_BUILDERS[lt](slide, prs, item)
+            meta = ALL_LAYOUT_BUILDERS[lt](slide, prs, item)
             rendered.append({"slideNumber": sn, "layoutType": lt, **meta})
         save_info = atomic_save_pptx(prs, ppt_path, backup=backup)
 
@@ -154,6 +155,7 @@ def handle_render_slide(payload: dict[str, Any]) -> dict[str, Any]:
 COMMANDS = {
     "build_slide": handle_build_slide,
     "build_batch": handle_build_batch,
+    "run_pipeline": run_presentation_pipeline,
     "declarative_ops": execute_declarative_operations,
     "trim_slides": handle_trim_slides,
     "restore_backup": handle_restore_backup,

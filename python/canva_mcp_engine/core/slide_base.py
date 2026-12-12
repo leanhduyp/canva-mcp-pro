@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
-from pptx.enum.shapes import MSO_SHAPE
-from pptx.enum.text import PP_ALIGN
+from pptx.chart.data import CategoryChartData
+from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
+from .geometry import Rect, fit_font_size
 from .typography import get_typography_fonts
 
 
@@ -230,3 +234,258 @@ def add_bottom_banner(
     r2.font.name = fonts["body"]
     r2.font.size = Pt(scale_pt(22, sx, sy, 12))
     r2.font.color.rgb = tokens["ink"]
+
+
+def get_content_rect(ctx: dict[str, Any], bottom_pad_in: float = 0.50) -> Rect:
+    """Return usable interior bounding rectangle below the header/context box."""
+    sy = ctx["sy"]
+    margin_x = ctx.get("margin_x", 1.0 * ctx["sx"])
+    usable_w = ctx.get("usable_w", ctx["w_in"] - 2.0 * margin_x)
+    top = ctx.get("content_top_in", 1.75 * sy)
+    bottom = ctx["h_in"] - bottom_pad_in * sy
+    return Rect(x=margin_x, y=top, w=usable_w, h=max(1.2, bottom - top), label="content_area")
+
+
+def add_native_table(
+    slide,
+    rect: Rect,
+    headers: list[str],
+    rows: list[list[Any]],
+    tokens: dict[str, Any],
+    fonts: dict[str, str],
+    *,
+    name: str = "Native Data Table",
+    highlight_row_index: int | None = None,
+    max_font_pt: float = 13.0,
+    min_font_pt: float = 9.0,
+):
+    """Create a styled native editable PowerPoint table fitting inside rect."""
+    col_count = max(1, len(headers))
+    display_rows = rows[:14]  # Prevent impossible row packing; caller paginates larger sets
+    total_rows = 1 + len(display_rows)
+    shape = slide.shapes.add_table(
+        total_rows,
+        col_count,
+        Inches(rect.x),
+        Inches(rect.y),
+        Inches(rect.w),
+        Inches(rect.h),
+    )
+    shape.name = name
+    table = shape.table
+    col_w_in = rect.w / col_count
+    row_h_in = rect.h / total_rows
+
+    longest_cell = max(
+        [len(str(h)) for h in headers] + [len(format_value(c)) for r in display_rows for c in r] + [4]
+    )
+    est_sample = "x" * longest_cell
+    body_pt = fit_font_size(
+        est_sample,
+        max(0.5, col_w_in - 0.12),
+        max(0.22, row_h_in - 0.06),
+        base_pt=max_font_pt,
+        min_pt=min_font_pt,
+        padding_x_in=0.08,
+        padding_y_in=0.05,
+    )
+    header_pt = min(max_font_pt + 1.0, body_pt + 1.0)
+
+    for c_idx, h_text in enumerate(headers):
+        cell = table.cell(0, c_idx)
+        cell.fill.solid()
+        cell.fill.fore_color.rgb = tokens["accent"]
+        cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+        tf = cell.text_frame
+        tf.word_wrap = True
+        p = tf.paragraphs[0]
+        p.text = format_value(h_text, "")
+        p.font.name = fonts["title"]
+        p.font.size = Pt(header_pt)
+        p.font.bold = True
+        p.font.color.rgb = tokens["accent_ink"]
+
+    for r_idx, row_vals in enumerate(display_rows, start=1):
+        is_hl = highlight_row_index is not None and (r_idx - 1) == highlight_row_index
+        bg_col = tokens["success_bg"] if is_hl else (tokens["surface"] if r_idx % 2 == 1 else tokens["bg"])
+        fg_col = tokens["success_ink"] if is_hl else tokens["ink"]
+        for c_idx in range(col_count):
+            val = row_vals[c_idx] if c_idx < len(row_vals) else None
+            cell = table.cell(r_idx, c_idx)
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = bg_col
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            tf = cell.text_frame
+            tf.word_wrap = True
+            p = tf.paragraphs[0]
+            p.text = format_value(val, "N/A")
+            p.font.name = fonts["body"]
+            p.font.size = Pt(body_pt)
+            p.font.bold = is_hl or (c_idx == 0)
+            p.font.color.rgb = fg_col
+
+    return shape
+
+
+def add_native_chart_frame(
+    slide,
+    rect: Rect,
+    chart_type: str,
+    categories: list[str],
+    series_list: list[dict[str, Any]],
+    tokens: dict[str, Any],
+    fonts: dict[str, str],
+    *,
+    chart_title: str = "",
+    palette_rgb_list: list[Any] | None = None,
+):
+    """Add an editable native python-pptx vector chart inside rect."""
+    chart_data = CategoryChartData()
+    chart_data.categories = [format_value(c, "") for c in categories]
+    for s in series_list:
+        raw_vals = s.get("values") or []
+        clean_vals = [float(v) if (v is not None and not isinstance(v, bool) and str(v).strip() != "") else None for v in raw_vals]
+        chart_data.add_series(format_value(s.get("name"), "Series"), clean_vals)
+
+    type_map = {
+        "line": XL_CHART_TYPE.LINE_MARKERS,
+        "column": XL_CHART_TYPE.COLUMN_CLUSTERED,
+        "bar": XL_CHART_TYPE.BAR_CLUSTERED,
+        "area": XL_CHART_TYPE.AREA,
+        "pie": XL_CHART_TYPE.PIE,
+    }
+    xl_type = type_map.get(str(chart_type).lower(), XL_CHART_TYPE.COLUMN_CLUSTERED)
+    chart_shape = slide.shapes.add_chart(
+        xl_type,
+        Inches(rect.x),
+        Inches(rect.y),
+        Inches(rect.w),
+        Inches(rect.h),
+        chart_data,
+    )
+    chart = chart_shape.chart
+    chart.has_legend = len(series_list) > 1 or xl_type == XL_CHART_TYPE.PIE
+    if chart.has_legend:
+        chart.legend.position = XL_LEGEND_POSITION.BOTTOM
+        chart.legend.font.size = Pt(11)
+        chart.legend.font.name = fonts["body"]
+
+    if chart_title:
+        chart.has_title = True
+        chart.chart_title.text_frame.text = chart_title
+        for p in chart.chart_title.text_frame.paragraphs:
+            p.font.name = fonts["title"]
+            p.font.size = Pt(15)
+            p.font.bold = True
+            p.font.color.rgb = tokens["ink"]
+    else:
+        chart.has_title = False
+
+    colors = palette_rgb_list or [tokens["accent"], tokens["secondary"], tokens["success_border"], tokens["warning_border"]]
+    plot = chart.plots[0]
+    for idx, s in enumerate(plot.series):
+        col = colors[idx % len(colors)]
+        if xl_type == XL_CHART_TYPE.LINE_MARKERS:
+            s.format.line.color.rgb = col
+            s.format.line.width = Pt(2.75)
+        elif xl_type != XL_CHART_TYPE.PIE:
+            s.format.fill.solid()
+            s.format.fill.fore_color.rgb = col
+
+    if xl_type != XL_CHART_TYPE.PIE:
+        try:
+            chart.category_axis.tick_labels.font.size = Pt(11)
+            chart.category_axis.tick_labels.font.name = fonts["body"]
+            chart.category_axis.tick_labels.font.color.rgb = tokens["ink"]
+            chart.value_axis.tick_labels.font.size = Pt(11)
+            chart.value_axis.tick_labels.font.name = fonts["body"]
+            chart.value_axis.tick_labels.font.color.rgb = tokens["muted"]
+        except Exception:
+            pass
+
+    return chart_shape
+
+
+def add_fitted_picture(
+    slide,
+    rect: Rect,
+    image_path: str | None,
+    tokens: dict[str, Any],
+    fonts: dict[str, str],
+    *,
+    name: str = "Slide Media",
+    empty_message: str = "No valid image path supplied.",
+):
+    """Render an aspect-ratio-preserving image inside rect, or an explicit diagnostic frame if absent."""
+    p = Path(str(image_path)) if is_present(image_path) else None
+    if p is not None and p.is_file():
+        try:
+            from PIL import Image
+
+            with Image.open(p) as im:
+                img_w, img_h = im.size
+            ratio_img = img_w / max(1, img_h)
+            ratio_box = rect.w / max(0.01, rect.h)
+            if ratio_img >= ratio_box:
+                fit_w = rect.w
+                fit_h = fit_w / ratio_img
+                left = rect.x
+                top = rect.y + (rect.h - fit_h) / 2.0
+            else:
+                fit_h = rect.h
+                fit_w = fit_h * ratio_img
+                top = rect.y
+                left = rect.x + (rect.w - fit_w) / 2.0
+            pic = slide.shapes.add_picture(str(p), Inches(left), Inches(top), Inches(fit_w), Inches(fit_h))
+            pic.name = name
+            return pic
+        except Exception as exc:
+            empty_message = f"Failed to load image '{p.name}': {exc}"
+
+    frame = slide.shapes.add_shape(
+        MSO_SHAPE.ROUNDED_RECTANGLE,
+        Inches(rect.x),
+        Inches(rect.y),
+        Inches(rect.w),
+        Inches(rect.h),
+    )
+    frame.name = f"{name} (Missing Image Diagnostic)"
+    frame.fill.solid()
+    frame.fill.fore_color.rgb = tokens["bg"]
+    frame.line.color.rgb = tokens["warning_border"]
+    frame.line.width = Pt(1.5)
+    tf = frame.text_frame
+    tf.word_wrap = True
+    para = tf.paragraphs[0]
+    para.text = empty_message
+    para.alignment = PP_ALIGN.CENTER
+    para.font.name = fonts["body"]
+    para.font.size = Pt(13)
+    para.font.color.rgb = tokens["warning_ink"]
+    return frame
+
+
+def add_line_connector(
+    slide,
+    x1: float,
+    y1: float,
+    x2: float,
+    y2: float,
+    color_rgb,
+    *,
+    width_pt: float = 2.0,
+    name: str = "Connector",
+):
+    """Create a native editable PowerPoint connector between two points (in inches)."""
+    conn = slide.shapes.add_connector(
+        MSO_CONNECTOR.STRAIGHT,
+        Inches(x1),
+        Inches(y1),
+        Inches(x2),
+        Inches(y2),
+    )
+    conn.name = name
+    conn.line.color.rgb = color_rgb
+    conn.line.width = Pt(width_pt)
+    return conn
+

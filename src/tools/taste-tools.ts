@@ -209,7 +209,7 @@ export function registerTasteTools(server: McpServer) {
     {
       title: "Add Tasteful Slide",
       description:
-        "Tạo hoặc cập nhật slide theo 10+ bố cục chuẩn (cover, kpi_dashboard, card_comparison, split_architecture, pipeline_flow, confusion_matrix, native_chart, process_timeline, swot_matrix, team_grid) và bảng màu cấu hình.",
+        "Tạo hoặc cập nhật slide theo 25 bố cục hình học chuyên biệt (cover, table_of_contents, section_divider, kpi_dashboard, card_comparison, split_architecture, process_timeline, swot_matrix, team_grid, native_chart, confusion_matrix, pipeline_flow, problem_statement, research_methodology, dataset_overview, exploratory_data_analysis, model_comparison, feature_importance, results_and_discussion, conclusion, references, image_and_caption, full_width_image, quote, technical_architecture) với bảng màu chuẩn và đối tượng PowerPoint native.",
       inputSchema: z.object({
         presentation_path: z
           .string()
@@ -219,15 +219,34 @@ export function registerTasteTools(server: McpServer) {
         slide_number: z.number().int().min(1).default(1).describe("Vị trí slide (tính từ 1)"),
         layout_type: z.enum([
           "cover",
+          "table_of_contents",
+          "section_divider",
           "kpi_dashboard",
           "card_comparison",
           "split_architecture",
           "pipeline_flow",
+          "ml_pipeline",
           "confusion_matrix",
           "native_chart",
           "process_timeline",
           "swot_matrix",
           "team_grid",
+          "problem_statement",
+          "research_methodology",
+          "dataset_overview",
+          "exploratory_data_analysis",
+          "eda_summary",
+          "model_comparison",
+          "feature_importance",
+          "results_and_discussion",
+          "results_discussion",
+          "conclusion",
+          "references",
+          "image_and_caption",
+          "image_caption",
+          "full_width_image",
+          "quote",
+          "technical_architecture",
         ]),
         palette_id: z.string().default(DEFAULT_PALETTE_ID),
         title: z.string(),
@@ -385,6 +404,12 @@ export function registerTasteTools(server: McpServer) {
             metaTags: z.array(z.string()).optional(),
           })
           .optional(),
+        layout_payload: z
+          .record(z.string(), z.unknown())
+          .optional()
+          .describe(
+            "Dữ liệu cấu trúc cho các bố cục mở rộng (sections, stages, parameters, summaryStats, columns, findings, models, features, resultsTable, discussionPoints, contributions, references, imagePath, quote, layers, specs, v.v.)"
+          ),
       }),
       annotations: {
         readOnlyHint: false,
@@ -554,6 +579,20 @@ export function registerTasteTools(server: McpServer) {
             palette,
             members: args.team_members,
             bottomTakeaway: args.bottom_takeaway,
+          });
+        } else {
+          // Extended Phase 3 geometric layouts (02-03, 13-25, plus ml_pipeline alias)
+          const extra = args.layout_payload ?? {};
+          await slideEngine.runLayout(args.layout_type, {
+            ...(extra as Record<string, unknown>),
+            presentationPath: targetPath,
+            slideNumber: args.slide_number,
+            title: args.title,
+            subtitleContext: args.subtitle_context,
+            presenter,
+            palette,
+            ...(args.bottom_takeaway ? { bottomTakeaway: args.bottom_takeaway } : {}),
+            ...(args.pipeline_steps && args.layout_type === "ml_pipeline" ? { steps: args.pipeline_steps } : {}),
           });
         }
 
