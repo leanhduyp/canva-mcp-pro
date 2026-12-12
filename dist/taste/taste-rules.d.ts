@@ -12,8 +12,7 @@ export interface TypographySpec {
 }
 export declare const PRESENTATION_TYPOGRAPHY: TypographySpec;
 /**
- * Enterprise Dense Table / Architecture Topology Typography Spec
- * Provides flexibility for complex matrices, tables, and system architectures (14pt-18pt floor)
+ * Dense Table / Architecture Topology / Scientific Typography Spec (10pt-14pt floor)
  */
 export declare const DENSE_TABLE_TYPOGRAPHY: TypographySpec;
 export declare const SLOP_BUZZWORDS: string[];

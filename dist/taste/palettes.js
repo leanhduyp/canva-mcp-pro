@@ -75,20 +75,6 @@ export const TASTE_PALETTES = {
         "accentInk": "#ffffff",
         "note": "A single rosy grey covers the page from top to bottom with brown-black text and grey secondary lines; pictures keep the treatment section 0 deals, greyscale only where it deals black-and-white. Green appears only on the current-page link and on one button in the footer."
     },
-    "paper-grey-brass": {
-        "id": "paper-grey-brass",
-        "name": "Newsprint and brass",
-        "tags": [
-            "light-neutral"
-        ],
-        "bg": "#e8e8e3",
-        "surface": "#dcdcd6",
-        "ink": "#181715",
-        "muted": "#63625c",
-        "accent": "#bfb21a",
-        "accentInk": "#181715",
-        "note": "Warm paper grey with near-black type holds the upper page, then whole sections flip to near-black with paper-grey type; no section is tinted. Brass yellow marks one small detail per screen, such as the button or a single word."
-    },
     "stone-blueprint": {
         "id": "stone-blueprint",
         "name": "Stone and blueprint",
@@ -102,21 +88,6 @@ export const TASTE_PALETTES = {
         "accent": "#2456d6",
         "accentInk": "#ffffff",
         "note": "Stone paper carries the whole page with near-black and grey text. One image at a time is printed in the accent blue as its only ink, and the same blue fills the single button."
-    },
-    "white-navy-tab": {
-        "id": "white-navy-tab",
-        "name": "Navy on white",
-        "tags": [
-            "light-neutral",
-            "photographic-neutral"
-        ],
-        "bg": "#ffffff",
-        "surface": "#f4f4f2",
-        "ink": "#1f2b4d",
-        "muted": "#6a7186",
-        "accent": "#f7941d",
-        "accentInk": "#1f2b4d",
-        "note": "Pure white pages with navy type sit between full-bleed photographs, opening on near-black and closing on a warm grey footer. Tangerine is one small tab or button, never larger than a thumbnail."
     },
     "three-stones": {
         "id": "three-stones",
@@ -220,21 +191,6 @@ export const TASTE_PALETTES = {
         "accent": "#9fc7b8",
         "accentInk": "#161c1a",
         "note": "Bone type on green-black from top to bottom, with panels and drawn details barely lighter than the ground so photographs supply the colour. Pale jade is for the booking or contact button alone."
-    },
-    "black-crimson": {
-        "id": "black-crimson",
-        "name": "Black and crimson",
-        "tags": [
-            "dark-neutral",
-            "mono-accent"
-        ],
-        "bg": "#0a0a0a",
-        "surface": "#151515",
-        "ink": "#efefef",
-        "muted": "#8c8c8c",
-        "accent": "#b11226",
-        "accentInk": "#ffffff",
-        "note": "Black with off-white text and mid-grey texture takes nearly the whole page, and the last sections may invert to off-white with black type. Deep crimson is scattered sparingly: a few characters in a heading, a slider fill, the one button."
     },
     "forest-pale-lime": {
         "id": "forest-pale-lime",
@@ -340,20 +296,6 @@ export const TASTE_PALETTES = {
         "accentInk": "#ffffff",
         "note": "White ground, black text and paper grey for filled panels, with one full black band allowed. Signal red is the only colour in the interface: the button and a few solid blocks, never a word in a headline."
     },
-    "white-mint-tiles": {
-        "id": "white-mint-tiles",
-        "name": "Greys and mint",
-        "tags": [
-            "mono-accent"
-        ],
-        "bg": "#ffffff",
-        "surface": "#f3f3f3",
-        "ink": "#232323",
-        "muted": "#6e6e6e",
-        "accent": "#a1ffcb",
-        "accentInk": "#232323",
-        "note": "White, near-black and two greys fill a board of flat tiles. Mint floods a few whole tiles (one statement, one figure, the closing call to action) and appears nowhere else."
-    },
     "cool-grey-cobalt": {
         "id": "cool-grey-cobalt",
         "name": "Cool grey, cobalt",
@@ -367,20 +309,6 @@ export const TASTE_PALETTES = {
         "accent": "#1f2de6",
         "accentInk": "#ffffff",
         "note": "Cool pale grey holds the page with near-black type and nothing else tinted. Cobalt starts as the button and one highlighted sentence, takes one whole section as a flat field with white text, then returns as a single button block."
-    },
-    "offwhite-bottle-yellow": {
-        "id": "offwhite-bottle-yellow",
-        "name": "Bottle ink, yellow",
-        "tags": [
-            "mono-accent"
-        ],
-        "bg": "#f7f7f7",
-        "surface": "#ebebeb",
-        "ink": "#0d2a1c",
-        "muted": "#5f6b64",
-        "accent": "#f6e016",
-        "accentInk": "#0d2a1c",
-        "note": "Off-white ground with all type in a near-black bottle green instead of black. Yellow is the only saturated note: the button or one small object on most screens, and one later section that turns fully yellow."
     },
     "teal-on-paper": {
         "id": "teal-on-paper",
@@ -539,34 +467,6 @@ export const TASTE_PALETTES = {
         "accentInk": "#9c1220",
         "note": "A deep red field bookends or fills the page, with white type and pale pink secondary lines; work shown in between sits on flat charcoal so it keeps its own colours. The button is a pale pink block with red type."
     },
-    "pink-field-lime": {
-        "id": "pink-field-lime",
-        "name": "Bubblegum and lime",
-        "tags": [
-            "single-field"
-        ],
-        "bg": "#ff87ab",
-        "surface": "#ff739d",
-        "ink": "#0a0a0a",
-        "muted": "#6b1f3a",
-        "accent": "#def915",
-        "accentInk": "#0a0a0a",
-        "note": "A flat bubblegum pink field with black type from top to bottom. Fluorescent lime is the action colour only: the menu button, one highlighter swipe behind a word and the main button."
-    },
-    "sky-field-navy": {
-        "id": "sky-field-navy",
-        "name": "Sky and navy",
-        "tags": [
-            "single-field"
-        ],
-        "bg": "#6bb4ee",
-        "surface": "#7dbdf0",
-        "ink": "#0e1822",
-        "muted": "#1b3d5c",
-        "accent": "#ff5a1f",
-        "accentInk": "#0e1822",
-        "note": "Sky blue sits behind everything, white cards lie on top of it, and navy handles all text and the footer. Orange is for buttons and one highlighted word, so orange against blue is the single clash on the page."
-    },
     "orange-field-black": {
         "id": "orange-field-black",
         "name": "Orange and black",
@@ -582,63 +482,6 @@ export const TASTE_PALETTES = {
         "accentInk": "#ff7a1f",
         "note": "Hot orange is the page: one flat field with blue-black type, flipping at a hard horizontal seam to a white section when the content needs a rest. The button is a solid block of the same blue-black with orange text, and every other colour comes from the objects shown."
     },
-    "tobacco-olive": {
-        "id": "tobacco-olive",
-        "name": "Tobacco and olive",
-        "tags": [
-            "single-field",
-            "earth"
-        ],
-        "bg": "#472913",
-        "surface": "#55321a",
-        "ink": "#e4e0cf",
-        "muted": "#b39f84",
-        "accent": "#525e1b",
-        "accentInk": "#e4e0cf",
-        "note": "Tobacco brown fills the page with bone type, and photographs stay in browns and ochre. One olive block holds the main text or the button, and a single ochre band may break the brown once."
-    },
-    "poster-chapters": {
-        "id": "poster-chapters",
-        "name": "Poster chapters",
-        "tags": [
-            "flat-loud"
-        ],
-        "bg": "#e6e0d2",
-        "surface": "#dcd5c5",
-        "ink": "#1a1a1a",
-        "muted": "#5f5b52",
-        "accent": "#18bc42",
-        "accentInk": "#1a1a1a",
-        "note": "Each chapter takes one flat field in turn (coral red, near-black, bone, green, yellow) with black or bone type and no tints between them. Green doubles as the accent for the one button when the ground is bone or black."
-    },
-    "blue-red-black": {
-        "id": "blue-red-black",
-        "name": "Blue, red, black",
-        "tags": [
-            "flat-loud"
-        ],
-        "bg": "#ffffff",
-        "surface": "#f3f3f3",
-        "ink": "#0a0a0a",
-        "muted": "#6b6b6b",
-        "accent": "#1f30e0",
-        "accentInk": "#ffffff",
-        "note": "Three flat poster colours each own whole sections: electric blue, red-orange and black, with white for the areas that show the product. No tints sit between them, and blue is the button colour on white."
-    },
-    "charcoal-primaries": {
-        "id": "charcoal-primaries",
-        "name": "Charcoal and primaries",
-        "tags": [
-            "flat-loud"
-        ],
-        "bg": "#191919",
-        "surface": "#242424",
-        "ink": "#ffffff",
-        "muted": "#9a9a9a",
-        "accent": "#0c7866",
-        "accentInk": "#ffffff",
-        "note": "A charcoal ground holds flat poster primaries assigned to whole panels: red, blue, teal green and yellow, each placed against a different one. Type is white, or black on yellow; teal green is the button colour on charcoal."
-    },
     "ultramarine-yellow": {
         "id": "ultramarine-yellow",
         "name": "Ultramarine and yellow",
@@ -653,34 +496,6 @@ export const TASTE_PALETTES = {
         "accentInk": "#0a0a0a",
         "note": "Each section is one flat field in sequence: ultramarine, black, yellow, then ultramarine again, with white type on blue and black, and black type on yellow. Green is the only small accent and never grows larger than a button."
     },
-    "candy-chapters": {
-        "id": "candy-chapters",
-        "name": "Candy chapters",
-        "tags": [
-            "flat-loud"
-        ],
-        "bg": "#ffd249",
-        "surface": "#f5c63c",
-        "ink": "#0a0a0a",
-        "muted": "#5e4a0a",
-        "accent": "#f53fd6",
-        "accentInk": "#0a0a0a",
-        "note": "Each section owns one flat candy colour: yellow first, then white, pink, cyan and orange, with all type in black. Magenta is kept for buttons alone."
-    },
-    "orange-sky-lime": {
-        "id": "orange-sky-lime",
-        "name": "Orange, sky, lime",
-        "tags": [
-            "flat-loud"
-        ],
-        "bg": "#ff8126",
-        "surface": "#ff8d3a",
-        "ink": "#111111",
-        "muted": "#5c2a05",
-        "accent": "#de194b",
-        "accentInk": "#ffffff",
-        "note": "The page ground changes as you read: orange first, then sky blue, then acid lime at the end, with one near-black band between; type stays black on all three colours. Crimson is one small button per field."
-    },
     "post-red-mustard": {
         "id": "post-red-mustard",
         "name": "Post red, mustard",
@@ -694,34 +509,6 @@ export const TASTE_PALETTES = {
         "accent": "#4a6f84",
         "accentInk": "#ffffff",
         "note": "Post red and bone alternate as full section fields, with red holding the opening and the close. Mustard, slate blue and maroon are kept for whole card frames, and slate blue also fills the one button."
-    },
-    "mint-orange-grey": {
-        "id": "mint-orange-grey",
-        "name": "Grey, mint, orange",
-        "tags": [
-            "flat-loud"
-        ],
-        "bg": "#ffffff",
-        "surface": "#f5f5f5",
-        "ink": "#000000",
-        "muted": "#666666",
-        "accent": "#a7ff9c",
-        "accentInk": "#000000",
-        "note": "Black on white to start, then whole sections flood with flat mid-grey, acid mint and orange in turn. Photographs inside a flooded section keep the treatment section 0 deals (black-and-white only where it deals that), and mint is also the button colour on white and black."
-    },
-    "report-blocks": {
-        "id": "report-blocks",
-        "name": "Report blocks",
-        "tags": [
-            "flat-loud"
-        ],
-        "bg": "#ffffff",
-        "surface": "#f6f6f6",
-        "ink": "#000000",
-        "muted": "#5f5f5f",
-        "accent": "#fe7141",
-        "accentInk": "#000000",
-        "note": "A white base with flat blocks of orange, sage, acid yellow and black assigned to whole modules: figure tiles, quote panels and chapter bands. Text is black on every colour and off-white on black, and orange is also the button colour."
     },
     "card-pastels": {
         "id": "card-pastels",
@@ -836,16 +623,77 @@ export const TASTE_PALETTES = {
         "accent": "#bda38b",
         "accentInk": "#2b2216",
         "note": "Dark walnut holds the opening and the close with bone type, and the middle of the page may turn to flat tan around honey-lit photographs. There is no bright accent: tan is the fill for the one button on walnut."
+    },
+    "academic-ivory": {
+        "id": "academic-ivory",
+        "name": "Academic Ivory",
+        "tags": ["light-neutral", "academic", "scientific"],
+        "bg": "#FFFFFF",
+        "surface": "#FAF8F5",
+        "ink": "#1C1917",
+        "muted": "#57534E",
+        "accent": "#1E3A5F",
+        "accentInk": "#FFFFFF",
+        "secondary": "#0F766E",
+        "gold": "#B45309",
+        "note": "Quiet warm ivory background with authoritative oxford navy primary accent and teal secondary track for thesis and paper defenses."
+    },
+    "japanese-washi": {
+        "id": "japanese-washi",
+        "name": "Japanese Washi",
+        "tags": ["light-neutral", "minimal", "japanese"],
+        "bg": "#FFFFFF",
+        "surface": "#F6F5F0",
+        "ink": "#1F1E1C",
+        "muted": "#625F58",
+        "accent": "#8C2F27",
+        "accentInk": "#FFFFFF",
+        "secondary": "#4A5D4E",
+        "gold": "#9A6B2F",
+        "note": "Asymmetric spacious washi tone paired with restrained sumi-ink text and traditional vermilion-iron stamp accent."
+    },
+    "midnight-cyan-tech": {
+        "id": "midnight-cyan-tech",
+        "name": "Midnight Cyan Tech",
+        "tags": ["dark-neutral", "technology", "pitch"],
+        "bg": "#0F172A",
+        "surface": "#162033",
+        "ink": "#F8FAFC",
+        "muted": "#94A3B8",
+        "accent": "#38BDF8",
+        "accentInk": "#0B1120",
+        "secondary": "#818CF8",
+        "gold": "#FBBF24",
+        "note": "Deep slate-navy canvas engineered for high-contrast dark mode technical architecture and pitch decks."
     }
 };
 export const DEFAULT_PALETTE_ID = "corporate-navy";
+/** Maps retired low-contrast/duplicate palette IDs to accessible replacements for backward compatibility. */
+export const DEPRECATED_PALETTE_ALIASES = {
+    "paper-grey-brass": "stone-blueprint",
+    "white-navy-tab": "corporate-navy",
+    "black-crimson": "warm-black-gold",
+    "white-mint-tiles": "teal-on-paper",
+    "offwhite-bottle-yellow": "teal-on-paper",
+    "pink-field-lime": "white-signal-red",
+    "sky-field-navy": "stone-blueprint",
+    "tobacco-olive": "charcoal-room-sage",
+    "poster-chapters": "academic-ivory",
+    "blue-red-black": "white-link-blue",
+    "charcoal-primaries": "graphite-safety-orange",
+    "candy-chapters": "white-signal-red",
+    "orange-sky-lime": "orange-field-black",
+    "mint-orange-grey": "cool-grey-cobalt",
+    "report-blocks": "white-signal-red",
+};
 export function getTastePalette(idOrName) {
     if (!idOrName) {
         return TASTE_PALETTES[DEFAULT_PALETTE_ID];
     }
     const clean = idOrName.toLowerCase().trim();
-    if (TASTE_PALETTES[clean]) {
-        return TASTE_PALETTES[clean];
+    const aliased = DEPRECATED_PALETTE_ALIASES[clean] ?? clean;
+    if (TASTE_PALETTES[aliased]) {
+        return TASTE_PALETTES[aliased];
     }
     // Search by name match
     const found = Object.values(TASTE_PALETTES).find((p) => p.name.toLowerCase().includes(clean) || p.id.includes(clean));

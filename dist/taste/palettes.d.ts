@@ -20,6 +20,8 @@ export interface RGB {
 export declare function hexToRgb(hex: string): RGB;
 export declare const TASTE_PALETTES: Record<string, TastePalette>;
 export declare const DEFAULT_PALETTE_ID = "corporate-navy";
+/** Maps retired low-contrast/duplicate palette IDs to accessible replacements for backward compatibility. */
+export declare const DEPRECATED_PALETTE_ALIASES: Record<string, string>;
 export declare function getTastePalette(idOrName?: string): TastePalette;
 export declare function listTastePalettes(tagFilter?: string): TastePalette[];
 export declare function registerDynamicPalette(palette: TastePalette): TastePalette;

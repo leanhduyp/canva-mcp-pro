@@ -31,7 +31,13 @@
 - [x] Implement all 25 distinct geometric layouts (`01`..`25` + native tables/charts/connectors/aspect-fitted pictures)
 - [x] Verify all 14 `declarative_ops` and expose all 25 layouts in `canva_add_tasteful_slide` (`tests/python/test_phase3_engine.py` 4/4 passed, `tests/phase3-layouts.test.ts` 2/2 passed)
 
-## Phase 4 — Professional Design System (In Progress)
+## Phase 4 — Professional Design System (Completed)
+- [x] Audit all 57 palettes; remove 14 low-contrast + 1 near-duplicate palette; verify 100% WCAG AA pass across all remaining palettes (`45` total) with deprecated alias resolution
+- [x] Implement 13 Design Styles & centralized Design Tokens (`src/design/tokens.ts`, `src/design/styles.ts`) + cross-platform Vietnamese fallback verification (`check_vietnamese_font_support`)
+- [x] Implement Anti-generic Design checker & Vietnamese + English AI slop/emoji validation (`src/design/anti-generic.ts`, `src/taste/taste-rules.ts`)
+- [x] Verified via Vitest (`tests/phase4-design.test.ts` 4/4) & Pytest (`tests/python/test_phase4_typography.py` 1/1)
+
+## Phase 5 — Data Science Presentation Engine (In Progress)
 - [ ] Phase 3: 25 distinct layouts + Geometry Engine + Native PPTX objects + real 14 declarative layout ops
 - [ ] Phase 4: 13 Design Styles + Design Tokens + audit/fix 57 palettes + Vietnamese cross-platform font stack
 - [ ] Phase 5: Data Science Engine (CSV/JSON/XLSX/Parquet/Markdown -> multi-slide decks & scientific charts)

@@ -1,3 +1,4 @@
+import { countEmojis, VIETNAMESE_SLOP_PHRASES } from "../design/anti-generic.js";
 import { TastePalette, getTastePalette, hexToRgb } from "./palettes.js";
 
 export interface TypographySpec {
@@ -13,34 +14,33 @@ export interface TypographySpec {
 }
 
 export const PRESENTATION_TYPOGRAPHY: TypographySpec = {
-  fontFamily: "Bai Jamjuree",
-  fontFamilyBold: "Bai Jamjuree Bold",
-  slideTitlePt: 35,
-  subtitlePt: 24,
-  cardTitlePt: 26,
-  bodyPt: 24,
-  heroMetricPt: 56,
-  badgePt: 22,
-  presenterBadgePt: 44,
+  fontFamily: "Calibri",
+  fontFamilyBold: "Calibri",
+  slideTitlePt: 30,
+  subtitlePt: 18,
+  cardTitlePt: 18,
+  bodyPt: 15,
+  heroMetricPt: 44,
+  badgePt: 14,
+  presenterBadgePt: 18,
 };
 
 /**
- * Enterprise Dense Table / Architecture Topology Typography Spec
- * Provides flexibility for complex matrices, tables, and system architectures (14pt-18pt floor)
+ * Dense Table / Architecture Topology / Scientific Typography Spec (10pt-14pt floor)
  */
 export const DENSE_TABLE_TYPOGRAPHY: TypographySpec = {
-  fontFamily: "Bai Jamjuree",
-  fontFamilyBold: "Bai Jamjuree Bold",
-  slideTitlePt: 35,
-  subtitlePt: 22,
-  cardTitlePt: 20,
-  bodyPt: 16,
-  heroMetricPt: 44,
-  badgePt: 16,
-  presenterBadgePt: 44,
+  fontFamily: "Calibri",
+  fontFamilyBold: "Calibri",
+  slideTitlePt: 28,
+  subtitlePt: 16,
+  cardTitlePt: 15,
+  bodyPt: 12,
+  heroMetricPt: 36,
+  badgePt: 12,
+  presenterBadgePt: 16,
 };
 
-// Anti-slop buzzwords from taste-skill copy principles
+// Anti-slop buzzwords (English + Vietnamese) from structured editorial design rules
 export const SLOP_BUZZWORDS = [
   "revolutionary",
   "game-changing",
@@ -60,6 +60,7 @@ export const SLOP_BUZZWORDS = [
   "synergy",
   "holistic",
   "state-of-the-art",
+  ...VIETNAMESE_SLOP_PHRASES,
 ];
 
 export interface CopyValidationResult {
@@ -102,14 +103,21 @@ export function validateSlideCopy(texts: string[]): CopyValidationResult {
   }
 
   if (wordCount > 110) {
-    warnings.push(`Mật độ chữ quá cao (${wordCount} từ). Chuẩn trình chiếu Taste-Skill khuyến nghị dưới 90 từ.`);
+    warnings.push(`Mật độ chữ quá cao (${wordCount} từ). Chuẩn trình chiếu khuyến nghị giữ dưới 95 từ.`);
     suggestions.push("Cắt bỏ câu văn dài dòng, tóm tắt ý chính thành các gạch đầu dòng súc tích.");
+  }
+
+  const emojiTotal = countEmojis(combined);
+  if (emojiTotal >= 2) {
+    warnings.push(`Phát hiện ${emojiTotal} emoji trang trí không cần thiết trên slide.`);
+    suggestions.push("Loại bỏ emoji, dùng phân cấp kiểu chữ hoặc đánh số rõ ràng.");
   }
 
   let score = 100;
   score -= slopDetected.length * 15;
   if (!hasHardFact) score -= 20;
   if (wordCount > 110) score -= 15;
+  if (emojiTotal >= 2) score -= 10;
   score = Math.max(0, score);
 
   return {
