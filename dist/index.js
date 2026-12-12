@@ -125,9 +125,9 @@ async function showAgentCard() {
     }
     process.exit(0);
 }
-function showOAuthMetadata() {
+async function showOAuthMetadata() {
     const client = new CanvaClient();
-    console.log(JSON.stringify(client.getOAuth2Metadata(), null, 2));
+    console.log(JSON.stringify(await client.getOAuth2Metadata(), null, 2));
     process.exit(0);
 }
 const args = process.argv.slice(2);

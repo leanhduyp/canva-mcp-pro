@@ -18,12 +18,14 @@
 - [x] Implement atomic write, backup-before-overwrite, transaction rollback, per-deck file lock, targeted shape updates
 - [x] Add Phase 1 real tests (Vitest 9/9 + Pytest 7/7) and commit Phase 1
 
-## Phase 2 — Real Canva API Integration [P0] (In Progress)
-- [ ] OAuth 2.0 Authorization Code + PKCE (`S256`), `state`, refresh rotation, expiry, secure token store, revocation, scope checks
-- [ ] Split `LiveCanvaClient` vs `MockCanvaClient`; return `AUTH_REQUIRED` without token
-- [ ] Implement real Canva REST API v1 endpoints + async polling + pagination + `429 Retry-After` + backoff + timeout + cancellation + dedup
-- [ ] Upgrade `canva_sync_to_cloud` using Design Import (`POST /v1/imports`) + explicit `UNSUPPORTED_CAPABILITY` for two-way edit / nonexistent endpoints
-- [ ] Contract & error handling tests in Vitest
+## Phase 2 — Real Canva API Integration [P0] (Completed)
+- [x] OAuth 2.0 Authorization Code + PKCE (`S256`), `state`, refresh rotation, expiry, secure token store, revocation, scope checks
+- [x] Split `LiveCanvaClient` vs `MockCanvaClient`; return `AUTH_REQUIRED` without token
+- [x] Implement real Canva REST API v1 endpoints + async polling + pagination + `429 Retry-After` + backoff + timeout + cancellation + dedup
+- [x] Upgrade `canva_sync_to_cloud` using Design Import (`POST /v1/imports`) + explicit `UNSUPPORTED_CAPABILITY` for two-way edit / nonexistent endpoints
+- [x] Contract & error handling tests in Vitest (`tests/phase2-canva.test.ts` 5/5 passed)
+
+## Phase 3 — Presentation Rendering Engine (In Progress)
 - [ ] Phase 3: 25 distinct layouts + Geometry Engine + Native PPTX objects + real 14 declarative layout ops
 - [ ] Phase 4: 13 Design Styles + Design Tokens + audit/fix 57 palettes + Vietnamese cross-platform font stack
 - [ ] Phase 5: Data Science Engine (CSV/JSON/XLSX/Parquet/Markdown -> multi-slide decks & scientific charts)

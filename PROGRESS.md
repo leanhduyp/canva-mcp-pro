@@ -10,8 +10,8 @@
 | :---: | :--- | :---: | :--- |
 | 0 | Full Codebase Audit | `DONE` | Audited all files, Canva `api.yml`, MCP `2026-07-28`; reproduced v3.2.0 bugs (`51d65c4`). |
 | 1 | Critical Bug Fixes [P0] | `DONE` | Extracted `python/canva_mcp_engine/` (JSON stdin, zero interpolation); fixed `os` `NameError` across all 10 builders; preserved `0`/`false`/negatives; RFC-4180 quoted CSV parser; dynamic Confusion Matrix sample total; removed all hardcoded personal/clinical strings; real `preview_mode` with SHA-256 guard; atomic write + backup + lock + rollback + targeted `declarative_ops`; real LibreOffice/PyMuPDF rendering. Verified with `tsc --noEmit`, `npm test` (9/9), `pytest` (7/7), `--test` diagnostics. |
-| 2 | Real Canva API Integration [P0] | `IN_PROGRESS` | OAuth 2.0 PKCE + token rotation/revocation, Live vs Mock separation, real Canva endpoints & job polling, real `canva_sync_to_cloud`. |
-| 3 | Presentation Rendering Engine | `PENDING` | |
+| 2 | Real Canva API Integration [P0] | `DONE` | Built `CanvaOAuthManager` (PKCE S256, timing-safe `state`, single-use refresh rotation mutex, AES-256-GCM encrypted store, `/v1/oauth/revoke` logout, scope validation), split `LiveCanvaClient` vs `MockCanvaClient`, implemented official `api.yml` endpoints (designs, pages, imports/exports + polling, binary/URL assets, folders CRUD/move, brand templates/autofills, comments/replies, `429 Retry-After`, backoff, cancellation, dedup, optimistic conflict check), upgraded `canva_sync_to_cloud` with strict `AUTH_REQUIRED` and explicit `UNSUPPORTED_CAPABILITY` for `/brand-kits`, list-all-threads, and bidirectional sync. Verified via `tsc`, `vitest` (14/14 including 5 new Phase 2 contract tests), `pytest` (7/7). |
+| 3 | Presentation Rendering Engine | `IN_PROGRESS` | |
 | 4 | Professional Design System | `PENDING` | |
 | 5 | Data Science Presentation Engine | `PENDING` | |
 | 6 | Visual Feedback Loop | `PENDING` | |

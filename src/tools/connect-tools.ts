@@ -4,14 +4,15 @@ import fs from "fs/promises";
 import path from "path";
 import crypto from "crypto";
 import { CanvaClient } from "../canva-client.js";
-import { syncCanvaBrandKitPalette, getTastePalette, DEFAULT_PALETTE_ID } from "../taste/palettes.js";
+import { CanvaError } from "../canva/errors.js";
+import { CanvaClientInterface } from "../canva/types.js";
+import { getTastePalette, DEFAULT_PALETTE_ID } from "../taste/palettes.js";
 import { SlideEngine, DeclarativeOp } from "../engine/slide-engine.js";
 import { inspectPromptInjection, sanitizeDelimiters } from "../utils/prompt-guard.js";
 import { CANVA_MCP_FORCE_COMMENT_PREVIEW } from "../constants.js";
 import { getArtifactDirectory } from "../utils/export-utils.js";
 import { resolvePresentationPath } from "../utils/path-guard.js";
 
-const canvaClient = new CanvaClient();
 const slideEngine = new SlideEngine();
 
 async function sha256IfExists(filePath: string): Promise<string | null> {
@@ -23,15 +24,60 @@ async function sha256IfExists(filePath: string): Promise<string | null> {
   }
 }
 
-export function registerConnectTools(server: McpServer) {
+function formatCanvaError(err: unknown) {
+  if (err instanceof CanvaError) {
+    return {
+      isError: true,
+      content: [
+        {
+          type: "text" as const,
+          text: JSON.stringify(
+            {
+              status: err.code,
+              ...err.toJSON(),
+            },
+            null,
+            2
+          ),
+        },
+      ],
+    };
+  }
+  const msg = err instanceof Error ? err.message : String(err);
+  return {
+    isError: true,
+    content: [
+      {
+        type: "text" as const,
+        text: JSON.stringify(
+          {
+            status: "ERROR",
+            errorCode: "CANVA_TOOL_ERROR",
+            message: msg,
+          },
+          null,
+          2
+        ),
+      },
+    ],
+  };
+}
+
+export function registerConnectTools(
+  server: McpServer,
+  clientOverride?: CanvaClientInterface & Partial<CanvaClient>
+) {
+  const canvaClient = clientOverride ?? new CanvaClient();
+
   // Tool 1: canva_get_design_info
   server.registerTool(
     "canva_get_design_info",
     {
       title: "Get Canva Design Details",
-      description: "Lấy thông tin chi tiết một thiết kế trên Canva qua Design ID.",
+      description: "Lấy metadata chi tiết thiết kế trên Canva (GET /v1/designs/{designId}) và tùy chọn danh sách trang.",
       inputSchema: z.object({
-        design_id: z.string().describe("ID của thiết kế Canva"),
+        design_id: z.string().min(1).describe("ID của thiết kế Canva"),
+        include_pages: z.boolean().default(false).describe("Truy vấn thêm metadata các trang (/pages)"),
       }),
       annotations: {
         readOnlyHint: true,
@@ -40,15 +86,29 @@ export function registerConnectTools(server: McpServer) {
     },
     async (args, ctx) => {
       try {
-        const result = await canvaClient.getDesign(args.design_id, ctx?.mcpReq?.signal);
+        const design = await canvaClient.getDesign(args.design_id, ctx?.mcpReq?.signal);
+        let pages = undefined;
+        if (args.include_pages) {
+          pages = await canvaClient.getDesignPages(args.design_id, {}, ctx?.mcpReq?.signal);
+        }
         return {
-          content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify(
+                {
+                  status: "SUCCESS",
+                  design,
+                  ...(pages ? { pages: pages.items } : {}),
+                },
+                null,
+                2
+              ),
+            },
+          ],
         };
-      } catch (err: any) {
-        return {
-          isError: true,
-          content: [{ type: "text", text: `Error fetching Canva design: ${err.message}` }],
-        };
+      } catch (err) {
+        return formatCanvaError(err);
       }
     }
   );
@@ -58,9 +118,21 @@ export function registerConnectTools(server: McpServer) {
     "canva_list_workspace_designs",
     {
       title: "List Canva Designs in Workspace",
-      description: "Truy vấn danh sách các thiết kế trong không gian làm việc Canva của người dùng.",
+      description: "Liệt kê thiết kế trong Canva workspace (GET /v1/designs) với phân trang continuation.",
       inputSchema: z.object({
-        query: z.string().optional().describe("Từ khóa tìm kiếm thiết kế"),
+        query: z.string().max(255).optional().describe("Từ khóa tìm kiếm"),
+        continuation: z.string().optional().describe("Token phân trang từ phản hồi trước"),
+        ownership: z.enum(["any", "owned", "shared"]).optional(),
+        sort_by: z
+          .enum([
+            "relevance",
+            "modified_descending",
+            "modified_ascending",
+            "title_descending",
+            "title_ascending",
+          ])
+          .optional(),
+        limit: z.number().int().min(1).max(100).default(25),
       }),
       annotations: {
         readOnlyHint: true,
@@ -69,15 +141,21 @@ export function registerConnectTools(server: McpServer) {
     },
     async (args, ctx) => {
       try {
-        const result = await canvaClient.listDesigns(args.query, ctx?.mcpReq?.signal);
+        const result = await canvaClient.listDesigns(
+          {
+            query: args.query,
+            continuation: args.continuation,
+            ownership: args.ownership,
+            sort_by: args.sort_by,
+            limit: args.limit,
+          },
+          ctx?.mcpReq?.signal
+        );
         return {
-          content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+          content: [{ type: "text", text: JSON.stringify({ status: "SUCCESS", ...result }, null, 2) }],
         };
-      } catch (err: any) {
-        return {
-          isError: true,
-          content: [{ type: "text", text: `Error listing Canva designs: ${err.message}` }],
-        };
+      } catch (err) {
+        return formatCanvaError(err);
       }
     }
   );
@@ -87,10 +165,14 @@ export function registerConnectTools(server: McpServer) {
     "canva_export_presentation_deck",
     {
       title: "Export Canva Presentation",
-      description: "Kết xuất thiết kế Canva ra định dạng PPTX, PDF, PNG hoặc JPG.",
+      description:
+        "Khởi tạo tác vụ xuất thiết kế Canva (POST /v1/exports) và theo dõi trạng thái đến khi có URL tải về.",
       inputSchema: z.object({
-        design_id: z.string().describe("ID của thiết kế Canva cần xuất"),
-        format: z.enum(["pptx", "pdf", "png", "jpg"]).default("pptx"),
+        design_id: z.string().min(1).describe("ID của thiết kế Canva cần xuất"),
+        format: z.enum(["pptx", "pdf", "png", "jpg", "gif", "mp4"]).default("pptx"),
+        quality: z.number().int().min(1).max(100).optional().describe("Chất lượng nén (bắt buộc cho jpg, mặc định 90)"),
+        export_quality: z.enum(["regular", "pro"]).optional(),
+        pages: z.array(z.number().int().min(1)).optional(),
       }),
       annotations: {
         readOnlyHint: false,
@@ -99,15 +181,26 @@ export function registerConnectTools(server: McpServer) {
     },
     async (args, ctx) => {
       try {
-        const result = await canvaClient.exportDesign(args.design_id, args.format, ctx?.mcpReq?.signal);
+        const job = await canvaClient.exportDesign(
+          args.design_id,
+          args.format,
+          {
+            quality: args.quality,
+            export_quality: args.export_quality,
+            pages: args.pages,
+          },
+          ctx?.mcpReq?.signal
+        );
         return {
-          content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+          content: [
+            {
+              type: "text",
+              text: JSON.stringify({ status: "SUCCESS", exportJob: job }, null, 2),
+            },
+          ],
         };
-      } catch (err: any) {
-        return {
-          isError: true,
-          content: [{ type: "text", text: `Error exporting Canva design: ${err.message}` }],
-        };
+      } catch (err) {
+        return formatCanvaError(err);
       }
     }
   );
@@ -116,22 +209,149 @@ export function registerConnectTools(server: McpServer) {
   server.registerTool(
     "canva_sync_to_cloud",
     {
-      title: "Sync Presentation Deck to Canva Cloud",
-      description: "Kiểm tra thông tin thiết kế Canva Cloud (sẽ được nâng cấp import thực tế trong Phase 2).",
+      title: "Import, Export, or Inspect Canva Cloud Design",
+      description:
+        "Nhập tệp PPTX/PDF cục bộ lên Canva thành thiết kế mới (POST /v1/imports + polling), đọc metadata thiết kế (GET /v1/designs/{id}), hoặc xuất thiết kế từ Canva. Trả về UNSUPPORTED_CAPABILITY cho đồng bộ hai chiều hoặc ghi đè thiết kế sẵn có vì Canva Connect REST API v1 không hỗ trợ sửa trực tiếp thiết kế tồn tại.",
       inputSchema: z.object({
-        design_id: z.string().describe("ID thiết kế Canva Cloud"),
-        presentation_path: z.string().optional().describe("Đường dẫn tệp .pptx cục bộ"),
+        mode: z
+          .enum(["auto", "import_new", "read_metadata", "export", "update_existing", "two_way_sync"])
+          .default("auto")
+          .describe("Chế độ thao tác rõ ràng"),
+        design_id: z.string().optional().describe("ID thiết kế Canva Cloud (cho read_metadata hoặc export)"),
+        presentation_path: z.string().optional().describe("Đường dẫn tệp .pptx cục bộ (cho import_new hoặc đối chiếu)"),
+        title: z.string().max(50).optional().describe("Tiêu đề thiết kế mới khi import (tối đa 50 ký tự)"),
+        export_format: z.enum(["pptx", "pdf", "png", "jpg"]).default("pptx"),
       }),
       annotations: {
-        readOnlyHint: true,
+        readOnlyHint: false,
         openWorldHint: true,
       },
     },
     async (args, ctx) => {
       try {
-        const design: any = await canvaClient.getDesign(args.design_id, ctx?.mcpReq?.signal);
-        const editUrl = design.urls?.edit_url || `https://www.canva.com/d/${args.design_id}`;
-        const viewUrl = design.urls?.view_url || editUrl;
+        let effectiveMode = args.mode;
+        if (effectiveMode === "auto") {
+          effectiveMode = args.presentation_path && !args.design_id ? "import_new" : "read_metadata";
+        }
+
+        if (effectiveMode === "update_existing" || effectiveMode === "two_way_sync") {
+          return {
+            isError: true,
+            content: [
+              {
+                type: "text",
+                text: JSON.stringify(
+                  {
+                    status: "UNSUPPORTED_CAPABILITY",
+                    errorCode: "UNSUPPORTED_CAPABILITY",
+                    requestedCapability: effectiveMode,
+                    message:
+                      "Canva Connect REST API v1 does not support modifying slides inside an existing Canva design or performing true bidirectional sync. Use mode='import_new' to upload a local PPTX as a new Canva design, or mode='export' to export a Canva design.",
+                  },
+                  null,
+                  2
+                ),
+              },
+            ],
+          };
+        }
+
+        if (effectiveMode === "import_new") {
+          if (!args.presentation_path) {
+            throw new Error("VALIDATION_ERROR: 'presentation_path' is required for mode='import_new'.");
+          }
+          const resolvedPptx = path.resolve(args.presentation_path);
+          const importJob = await canvaClient.importDesignFile(
+            resolvedPptx,
+            { title: args.title },
+            ctx?.mcpReq?.signal
+          );
+          const created = importJob.result?.designs?.[0];
+          if (!created?.id) {
+            throw new Error("Canva import succeeded but returned no created design metadata.");
+          }
+
+          // Verify created design metadata via GET /v1/designs/{designId}
+          const verified = await canvaClient.getDesign(created.id, ctx?.mcpReq?.signal);
+          let verifiedPageCount: number | null = verified.page_count ?? null;
+          if (verifiedPageCount === null) {
+            try {
+              const pagesRes = await canvaClient.getDesignPages(created.id, {}, ctx?.mcpReq?.signal);
+              verifiedPageCount = pagesRes.items?.length ?? null;
+            } catch {
+              verifiedPageCount = null;
+            }
+          }
+
+          return {
+            content: [
+              {
+                type: "text",
+                text: JSON.stringify(
+                  {
+                    status: "SUCCESS",
+                    operationMode: "import_new",
+                    importJobId: importJob.id,
+                    presentationPath: resolvedPptx,
+                    designId: verified.id,
+                    title: verified.title ?? created.title ?? null,
+                    pageCount: verifiedPageCount,
+                    cloudUrls: {
+                      editUrl: verified.urls?.edit_url ?? created.urls?.edit_url,
+                      viewUrl: verified.urls?.view_url ?? created.urls?.view_url,
+                    },
+                    note: "Imported local file as a new Canva design via POST /v1/imports.",
+                  },
+                  null,
+                  2
+                ),
+              },
+            ],
+          };
+        }
+
+        if (!args.design_id) {
+          throw new Error(`VALIDATION_ERROR: 'design_id' is required for mode='${effectiveMode}'.`);
+        }
+
+        if (effectiveMode === "export") {
+          const exportJob = await canvaClient.exportDesign(
+            args.design_id,
+            args.export_format,
+            {},
+            ctx?.mcpReq?.signal
+          );
+          return {
+            content: [
+              {
+                type: "text",
+                text: JSON.stringify(
+                  {
+                    status: "SUCCESS",
+                    operationMode: "export",
+                    designId: args.design_id,
+                    format: args.export_format,
+                    exportJob,
+                  },
+                  null,
+                  2
+                ),
+              },
+            ],
+          };
+        }
+
+        // read_metadata
+        const design = await canvaClient.getDesign(args.design_id, ctx?.mcpReq?.signal);
+        let pageCount: number | null = design.page_count ?? null;
+        if (pageCount === null) {
+          try {
+            const pages = await canvaClient.getDesignPages(args.design_id, {}, ctx?.mcpReq?.signal);
+            pageCount = pages.items?.length ?? null;
+          } catch {
+            pageCount = null;
+          }
+        }
 
         return {
           content: [
@@ -139,11 +359,16 @@ export function registerConnectTools(server: McpServer) {
               type: "text",
               text: JSON.stringify(
                 {
-                  status: "READ_METADATA_ONLY",
-                  designId: args.design_id,
+                  status: "SUCCESS",
+                  operationMode: "read_metadata",
+                  designId: design.id,
                   title: design.title ?? null,
-                  pageCount: design.page_count ?? null,
-                  cloudUrls: { editUrl, viewUrl },
+                  pageCount,
+                  updatedAtUnix: design.updated_at,
+                  cloudUrls: {
+                    editUrl: design.urls?.edit_url ?? null,
+                    viewUrl: design.urls?.view_url ?? null,
+                  },
                 },
                 null,
                 2
@@ -151,11 +376,8 @@ export function registerConnectTools(server: McpServer) {
             },
           ],
         };
-      } catch (err: any) {
-        return {
-          isError: true,
-          content: [{ type: "text", text: `Error checking Canva Cloud design: ${err.message}` }],
-        };
+      } catch (err) {
+        return formatCanvaError(err);
       }
     }
   );
@@ -165,10 +387,12 @@ export function registerConnectTools(server: McpServer) {
     "canva_upload_asset",
     {
       title: "Upload Asset to Canva",
-      description: "Tải hình ảnh từ URL lên Canva Connect API.",
+      description:
+        "Tải tệp hình ảnh lên thư viện tài sản Canva qua URL (POST /v1/url-asset-uploads) hoặc từ tệp cục bộ (POST /v1/asset-uploads) và theo dõi hoàn tất job.",
       inputSchema: z.object({
-        imageUrl: z.string().url(),
-        assetName: z.string().default("canva_asset"),
+        imageUrl: z.string().url().optional().describe("URL công khai của tệp cần tải lên"),
+        filePath: z.string().optional().describe("Đường dẫn tệp cục bộ cần tải lên"),
+        assetName: z.string().min(1).max(255).default("canva_asset"),
       }),
       annotations: {
         readOnlyHint: false,
@@ -177,20 +401,23 @@ export function registerConnectTools(server: McpServer) {
     },
     async (args, ctx) => {
       try {
-        const result = await canvaClient.uploadAsset(args.imageUrl, args.assetName, ctx?.mcpReq?.signal);
+        if (!args.imageUrl && !args.filePath) {
+          throw new Error("VALIDATION_ERROR: Provide either 'imageUrl' or 'filePath'.");
+        }
+        const job = args.filePath
+          ? await canvaClient.uploadAssetFile(args.filePath, args.assetName, ctx?.mcpReq?.signal)
+          : await canvaClient.uploadAsset(args.imageUrl!, args.assetName, ctx?.mcpReq?.signal);
+
         return {
           content: [
             {
               type: "text",
-              text: JSON.stringify({ status: "SUCCESS", asset: result }, null, 2),
+              text: JSON.stringify({ status: "SUCCESS", uploadJob: job, asset: job.asset ?? null }, null, 2),
             },
           ],
         };
-      } catch (err: any) {
-        return {
-          isError: true,
-          content: [{ type: "text", text: `Error uploading asset: ${err.message}` }],
-        };
+      } catch (err) {
+        return formatCanvaError(err);
       }
     }
   );
@@ -199,41 +426,42 @@ export function registerConnectTools(server: McpServer) {
   server.registerTool(
     "canva_sync_brand_kit",
     {
-      title: "Sync Brand Colors to Taste Palettes",
-      description: "Đồng bộ bảng màu thương hiệu vào Taste Palettes.",
+      title: "Sync Brand Kit (Capability Check)",
+      description:
+        "Kiểm tra khả năng đồng bộ Brand Kit từ Canva Connect API. Lưu ý: Canva Connect REST API v1 chưa cung cấp endpoint /v1/brand-kits nên sẽ trả về UNSUPPORTED_CAPABILITY hoặc AUTH_REQUIRED.",
       inputSchema: z.object({
         brandKitId: z.string().optional(),
       }),
       annotations: {
-        readOnlyHint: false,
+        readOnlyHint: true,
         openWorldHint: true,
       },
     },
-    async (args, ctx) => {
+    async (_args) => {
       try {
-        let kitData: any;
-        if (args.brandKitId) {
-          const res: any = await canvaClient.getBrandKit(args.brandKitId, ctx?.mcpReq?.signal);
-          kitData = res.brand_kit || res;
-        } else {
-          const kits: any = await canvaClient.getBrandKits(ctx?.mcpReq?.signal);
-          kitData = kits.brand_kits?.[0] || kits;
+        if (typeof (canvaClient as any).getBrandKits === "function") {
+          await (canvaClient as any).getBrandKits();
         }
-
-        const synced = syncCanvaBrandKitPalette(kitData);
         return {
+          isError: true,
           content: [
             {
               type: "text",
-              text: JSON.stringify({ status: "SUCCESS", brandKit: synced }, null, 2),
+              text: JSON.stringify(
+                {
+                  status: "UNSUPPORTED_CAPABILITY",
+                  errorCode: "UNSUPPORTED_CAPABILITY",
+                  message:
+                    "Canva Connect REST API v1 does not expose a /v1/brand-kits endpoint. Use local Taste Palettes or Brand Templates API instead.",
+                },
+                null,
+                2
+              ),
             },
           ],
         };
-      } catch (err: any) {
-        return {
-          isError: true,
-          content: [{ type: "text", text: `Error syncing brand kit: ${err.message}` }],
-        };
+      } catch (err) {
+        return formatCanvaError(err);
       }
     }
   );
@@ -242,11 +470,14 @@ export function registerConnectTools(server: McpServer) {
   server.registerTool(
     "canva_read_design_comments",
     {
-      title: "Read Design Comments from Canva Cloud",
-      description: "Truy vấn bình luận / thread trên Canva Cloud.",
+      title: "Read Design Comment Thread from Canva Cloud",
+      description:
+        "Đọc một luồng bình luận cụ thể và danh sách phản hồi từ Canva Connect API (GET /v1/designs/{designId}/comments/{threadId} và .../replies). Yêu cầu thread_id theo đặc tả Canva API v1.",
       inputSchema: z.object({
-        design_id: z.string().describe("ID thiết kế Canva Cloud"),
-        status: z.enum(["all", "open", "resolved"]).default("all"),
+        design_id: z.string().min(1).describe("ID thiết kế Canva Cloud"),
+        thread_id: z.string().optional().describe("ID của thread bình luận cần đọc"),
+        limit: z.number().int().min(1).max(100).default(50),
+        continuation: z.string().optional(),
       }),
       annotations: {
         readOnlyHint: true,
@@ -255,9 +486,49 @@ export function registerConnectTools(server: McpServer) {
     },
     async (args, ctx) => {
       try {
-        const res: any = await canvaClient.getDesignComments(args.design_id, ctx?.mcpReq?.signal);
-        const allItems = res.items || [];
-        const items = args.status === "all" ? allItems : allItems.filter((i: any) => i.status === args.status);
+        if (!args.thread_id) {
+          if (typeof (canvaClient as any).listAllDesignCommentThreads === "function") {
+            await (canvaClient as any).listAllDesignCommentThreads();
+          }
+          return {
+            isError: true,
+            content: [
+              {
+                type: "text",
+                text: JSON.stringify(
+                  {
+                    status: "UNSUPPORTED_CAPABILITY",
+                    errorCode: "UNSUPPORTED_CAPABILITY",
+                    message:
+                      "Canva Connect REST API v1 requires 'thread_id' (GET /v1/designs/{designId}/comments/{threadId}); listing all threads without thread_id is not supported.",
+                  },
+                  null,
+                  2
+                ),
+              },
+            ],
+          };
+        }
+
+        const thread = await canvaClient.getCommentThread(args.design_id, args.thread_id, ctx?.mcpReq?.signal);
+        const replies = await canvaClient.listCommentReplies(
+          args.design_id,
+          args.thread_id,
+          { limit: args.limit, continuation: args.continuation },
+          ctx?.mcpReq?.signal
+        );
+
+        const sanitizedThreadText = sanitizeDelimiters(
+          thread.thread_type?.content?.plaintext || "",
+          "untrusted_canva_comment"
+        );
+        const sanitizedReplies = (replies.items ?? []).map((r) => ({
+          id: r.id,
+          author: r.author?.display_name ?? r.author?.user_id ?? "Canva User",
+          messagePlaintext: sanitizeDelimiters(r.content?.plaintext || "", "untrusted_canva_comment"),
+          createdAtUnix: r.created_at ?? null,
+        }));
+
         return {
           content: [
             {
@@ -265,11 +536,13 @@ export function registerConnectTools(server: McpServer) {
               text: JSON.stringify(
                 {
                   status: "SUCCESS",
+                  untrustedExternalContent: true,
                   designId: args.design_id,
-                  filter: args.status,
-                  totalComments: allItems.length,
-                  returnedComments: items.length,
-                  comments: items,
+                  threadId: thread.id,
+                  threadPlaintext: sanitizedThreadText,
+                  repliesCount: sanitizedReplies.length,
+                  replies: sanitizedReplies,
+                  continuation: replies.continuation ?? null,
                 },
                 null,
                 2
@@ -277,11 +550,8 @@ export function registerConnectTools(server: McpServer) {
             },
           ],
         };
-      } catch (err: any) {
-        return {
-          isError: true,
-          content: [{ type: "text", text: `Error reading design comments: ${err.message}` }],
-        };
+      } catch (err) {
+        return formatCanvaError(err);
       }
     }
   );
@@ -292,25 +562,17 @@ export function registerConnectTools(server: McpServer) {
     {
       title: "Preview or Apply Slide Adjustment from Review Comment",
       description:
-        "Phân tích bình luận đóng góp và tạo kế hoạch / bản xem trước chỉnh sửa an toàn. Khi preview_mode=true (mặc định khi bật CANVA_MCP_FORCE_COMMENT_PREVIEW), không sửa file gốc và không ghi lên Canva.",
+        "Phân tích nhận xét (xem như dữ liệu không đáng tin cậy), trích xuất chỉ thị bố cục rõ ràng và tạo bản xem trước an toàn. Khi preview_mode=true, không ghi file gốc và không gửi dữ liệu lên Canva.",
       inputSchema: z.object({
-        comment_text: z.string().optional().describe("Nội dung nhận xét / góp ý"),
-        comment_id: z.string().optional().describe("ID bình luận trên Canva (tùy chọn)"),
-        design_id: z.string().optional().describe("ID thiết kế Canva Cloud (tùy chọn)"),
-        presentation_path: z
-          .string()
-          .optional()
-          .describe("Đường dẫn tệp .pptx mục tiêu (bắt buộc nếu không đặt DEFAULT_PRESENTATION_PATH)"),
-        slide_number: z.number().int().min(1).default(1).describe("Vị trí slide mục tiêu (tính từ 1)"),
-        export_thumbnail: z.boolean().default(false).describe("Xuất ảnh PNG xem trước"),
-        preview_mode: z
-          .boolean()
-          .default(false)
-          .describe("Chế độ xem trước: Không sửa file gốc và không gửi bình luận lên Canva"),
-        confirm_apply: z
-          .boolean()
-          .default(false)
-          .describe("Xác nhận tường minh áp dụng thay đổi vào file gốc khi preview_mode=false"),
+        comment_text: z.string().optional().describe("Nội dung nhận xét"),
+        thread_id: z.string().optional().describe("ID thread trên Canva để đọc nội dung bình luận"),
+        design_id: z.string().optional().describe("ID thiết kế Canva Cloud"),
+        presentation_path: z.string().optional().describe("Đường dẫn tệp .pptx mục tiêu"),
+        slide_number: z.number().int().min(1).default(1),
+        export_thumbnail: z.boolean().default(false),
+        preview_mode: z.boolean().default(false),
+        confirm_apply: z.boolean().default(false),
+        post_reply: z.boolean().default(false),
       }),
       annotations: {
         readOnlyHint: false,
@@ -321,28 +583,19 @@ export function registerConnectTools(server: McpServer) {
       try {
         const originalPath = resolvePresentationPath(args.presentation_path);
         let feedback = (args.comment_text || "").trim();
-        let targetSlide = args.slide_number;
-        let threadId: string | undefined;
 
-        if (args.comment_id) {
+        if (!feedback && args.thread_id) {
           if (!args.design_id) {
-            throw new Error("VALIDATION_ERROR: 'design_id' is required when fetching by 'comment_id'.");
+            throw new Error("VALIDATION_ERROR: 'design_id' is required when reading by 'thread_id'.");
           }
-          const res: any = await canvaClient.getDesignComments(args.design_id, ctx?.mcpReq?.signal);
-          const found = (res.items || []).find((c: any) => c.id === args.comment_id);
-          if (!found) {
-            throw new Error(`COMMENT_NOT_FOUND: Comment '${args.comment_id}' not found on design '${args.design_id}'.`);
-          }
-          feedback = found.message;
-          threadId = found.thread_id;
-          if (found.slide_reference) targetSlide = found.slide_reference;
+          const thread = await canvaClient.getCommentThread(args.design_id, args.thread_id, ctx?.mcpReq?.signal);
+          feedback = (thread.thread_type?.content?.plaintext || "").trim();
         }
 
         if (!feedback) {
-          throw new Error("VALIDATION_ERROR: Provide 'comment_text' or valid 'comment_id'.");
+          throw new Error("VALIDATION_ERROR: Provide 'comment_text' or valid 'design_id' + 'thread_id'.");
         }
 
-        // Prompt Injection Scan (comments are untrusted external input)
         const injectionScan = inspectPromptInjection(feedback);
         if (!injectionScan.isSafe) {
           return {
@@ -369,7 +622,6 @@ export function registerConnectTools(server: McpServer) {
           process.env.CANVA_MCP_FORCE_COMMENT_PREVIEW !== "false" && CANVA_MCP_FORCE_COMMENT_PREVIEW;
         const effectivePreviewMode = Boolean(args.preview_mode) || (forcePreview && !args.confirm_apply);
 
-        // Derive concrete declarative adjustments strictly from explicit comment keywords (no fabricated clinical/ML metrics)
         const lowFeedback = feedback.toLowerCase();
         let requestedPaletteId: string | undefined;
         if (lowFeedback.includes("cool-white-slate") || lowFeedback.includes("cool") || lowFeedback.includes("slate")) {
@@ -391,22 +643,20 @@ export function registerConnectTools(server: McpServer) {
         if (requestedPaletteId) {
           const pal = getTastePalette(requestedPaletteId);
           plannedOps.push({ action: "set_palette", params: { palette: pal, applyToBackground: true } });
-          plannedSummary.push(`Apply palette '${pal.id}' (${pal.name}) to slide ${targetSlide} background`);
+          plannedSummary.push(`Apply palette '${pal.id}' to slide ${args.slide_number}`);
         }
         if (requestedFontSize !== undefined) {
-          plannedOps.push({
-            action: "set_font",
-            params: { fontSize: requestedFontSize, applyToSlide: true },
-          });
-          plannedSummary.push(`Update text font size on slide ${targetSlide} to ${requestedFontSize}pt`);
+          plannedOps.push({ action: "set_font", params: { fontSize: requestedFontSize, applyToSlide: true } });
+          plannedSummary.push(`Update font size on slide ${args.slide_number} to ${requestedFontSize}pt`);
         }
 
         const palette = getTastePalette(requestedPaletteId ?? DEFAULT_PALETTE_ID);
         const originalShaBefore = await sha256IfExists(originalPath);
 
         if (effectivePreviewMode) {
-          // True Preview Mode: NEVER touch original file, NEVER call Canva write APIs
-          const previewDir = getArtifactDirectory(`comment_preview_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`);
+          const previewDir = getArtifactDirectory(
+            `comment_preview_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`
+          );
           await fs.mkdir(previewDir, { recursive: true, mode: 0o700 });
           const previewPath = path.join(previewDir, path.basename(originalPath) || "preview.pptx");
 
@@ -416,7 +666,7 @@ export function registerConnectTools(server: McpServer) {
             if (plannedOps.length > 0) {
               await slideEngine.executeDeclarativeOps({
                 presentationPath: previewPath,
-                slideNumber: targetSlide,
+                slideNumber: args.slide_number,
                 operations: plannedOps,
                 palette,
                 backup: false,
@@ -427,13 +677,9 @@ export function registerConnectTools(server: McpServer) {
 
           let thumbnailInfo: any = null;
           if (args.export_thumbnail && originalShaBefore !== null) {
-            const thumbPath = await slideEngine.exportThumbnail(previewPath, targetSlide);
+            const thumbPath = await slideEngine.exportThumbnail(previewPath, args.slide_number);
             const fileUri = `file:///${thumbPath.replace(/\\/g, "/")}`;
-            thumbnailInfo = {
-              localPath: thumbPath,
-              fileUri,
-              markdownPreview: `![Preview Slide ${targetSlide}](${fileUri})`,
-            };
+            thumbnailInfo = { localPath: thumbPath, fileUri, markdownPreview: `![Preview](${fileUri})` };
           }
 
           const originalShaAfter = await sha256IfExists(originalPath);
@@ -450,13 +696,11 @@ export function registerConnectTools(server: McpServer) {
                     originalSha256After: originalShaAfter,
                     presentationPath: originalPath,
                     previewPptxPath: originalShaBefore !== null ? previewPath : null,
-                    targetSlideNumber: targetSlide,
+                    targetSlideNumber: args.slide_number,
                     sanitizedFeedback: sanitizeDelimiters(feedback),
                     plannedOperations: plannedSummary,
                     previewApplied,
                     canvaWriteExecuted: false,
-                    confirmationRequired:
-                      "To apply changes to the original file, re-run with preview_mode=false and confirm_apply=true (or set CANVA_MCP_FORCE_COMMENT_PREVIEW=false).",
                     thumbnail: thumbnailInfo,
                   },
                   null,
@@ -467,7 +711,6 @@ export function registerConnectTools(server: McpServer) {
           };
         }
 
-        // Apply Mode (requires explicit non-preview confirmation and concrete operations)
         if (originalShaBefore === null) {
           throw new Error(`FILE_NOT_FOUND: Presentation file '${originalPath}' does not exist.`);
         }
@@ -480,8 +723,7 @@ export function registerConnectTools(server: McpServer) {
                   {
                     status: "MANUAL_REVIEW_REQUIRED",
                     message:
-                      "No deterministic palette or font directive could be extracted without inventing content; original file was not modified.",
-                    sanitizedFeedback: sanitizeDelimiters(feedback),
+                      "No deterministic palette or font directive found in comment; original file unchanged.",
                     originalModified: false,
                   },
                   null,
@@ -494,34 +736,28 @@ export function registerConnectTools(server: McpServer) {
 
         const execRes = await slideEngine.executeDeclarativeOps({
           presentationPath: originalPath,
-          slideNumber: targetSlide,
+          slideNumber: args.slide_number,
           operations: plannedOps,
           palette,
           backup: true,
         });
 
-        let thumbnailInfo: any = null;
-        if (args.export_thumbnail) {
-          const thumbPath = await slideEngine.exportThumbnail(originalPath, targetSlide);
-          const fileUri = `file:///${thumbPath.replace(/\\/g, "/")}`;
-          thumbnailInfo = {
-            localPath: thumbPath,
-            fileUri,
-            markdownPreview: `![Slide ${targetSlide}](${fileUri})`,
-          };
-        }
-
         let replyResult: any = null;
-        if (args.design_id && process.env.CANVA_ACCESS_TOKEN) {
-          try {
-            replyResult = await canvaClient.createDesignComment(
+        if (args.post_reply && args.design_id) {
+          if (args.thread_id) {
+            replyResult = await canvaClient.createCommentReply(
               args.design_id,
-              `Applied requested layout update to slide ${targetSlide}: ${plannedSummary.join("; ")}.`,
-              threadId,
+              args.thread_id,
+              `Applied requested slide adjustment to slide ${args.slide_number}: ${plannedSummary.join("; ")}.`,
               ctx?.mcpReq?.signal
             );
-          } catch (e: any) {
-            replyResult = { error: e.message };
+          } else {
+            replyResult = await canvaClient.createCommentThread(
+              args.design_id,
+              `Applied requested slide adjustment to slide ${args.slide_number}: ${plannedSummary.join("; ")}.`,
+              undefined,
+              ctx?.mcpReq?.signal
+            );
           }
         }
 
@@ -534,12 +770,11 @@ export function registerConnectTools(server: McpServer) {
                   status: "SUCCESS",
                   previewOnly: false,
                   presentationPath: originalPath,
-                  targetSlideNumber: targetSlide,
+                  targetSlideNumber: args.slide_number,
                   appliedActions: plannedSummary,
                   sha256: execRes.sha256,
                   backup: execRes.backup,
                   replyResult,
-                  thumbnail: thumbnailInfo,
                 },
                 null,
                 2
@@ -547,11 +782,8 @@ export function registerConnectTools(server: McpServer) {
             },
           ],
         };
-      } catch (err: any) {
-        return {
-          isError: true,
-          content: [{ type: "text", text: `Error in auto-fix from comment: ${err.message || String(err)}` }],
-        };
+      } catch (err) {
+        return formatCanvaError(err);
       }
     }
   );
