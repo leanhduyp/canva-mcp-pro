@@ -252,6 +252,34 @@ export class SlideEngine {
     return runPythonEngine("run_pipeline", spec);
   }
 
+  async generateDataScienceDeck(params: {
+    presentationPath: string;
+    dataSource: string | Record<string, unknown> | unknown[];
+    sourceFormat?: string;
+    sheetName?: string | number;
+    locale?: "en" | "vi";
+    sourceLabel?: string;
+    units?: Record<string, string>;
+    analyses?: string[];
+    targetColumn?: string;
+    predictionColumn?: string;
+    scoreColumn?: string;
+    dateColumn?: string;
+    xColumn?: string;
+    yColumn?: string;
+    title?: string;
+    subtitleContext?: string;
+    presenter?: string;
+    palette?: TastePalette;
+    maxSlides?: number;
+    chartDir?: string;
+    widthInches?: number;
+    heightInches?: number;
+    backup?: boolean;
+  }): Promise<Record<string, unknown>> {
+    return runPythonEngine("generate_datascience_deck", params);
+  }
+
   async buildKpiDashboard(config: KpiSlideConfig): Promise<string> {
     const res = await this.runLayout("kpi_dashboard", config as unknown as Record<string, unknown> & { presentationPath: string; slideNumber: number });
     return res.presentationPath;

@@ -330,26 +330,40 @@ export function registerVisualTools(server: McpServer) {
   server.registerTool(
     "canva_generate_deck_from_data",
     {
-      title: "Generate Slide/Deck from CSV or JSON Data",
+      title: "Generate Presentation Deck from Data",
       description:
-        "Đọc dữ liệu CSV (hỗ trợ dấu phẩy trong chuỗi trích dẫn) hoặc JSON, bảo toàn tuyệt đối giá trị 0/false/số âm, không tự bịa số liệu hay nhận định, chọn layout phù hợp và ghi slide vào tệp .pptx.",
+        "Đọc dữ liệu CSV, JSON, XLSX, Parquet, Markdown hoặc JSON thống kê (read-only, bảo toàn số 0/số âm/null và đơn vị đo) để sinh slide đơn hoặc bộ thuyết trình Khoa học Dữ liệu nhiều slide (EDA, phân phối, tương quan, hồi quy OLS, Confusion Matrix, ROC/PR curve khi đủ dữ liệu, Feature Importance, Model Comparison).",
       inputSchema: z.object({
         data_source: z
           .string()
-          .describe("Đường dẫn tệp CSV/JSON trên đĩa, hoặc chuỗi nội dung JSON/CSV"),
+          .describe("Đường dẫn tệp CSV/JSON/XLSX/Parquet/Markdown trên đĩa, hoặc chuỗi dữ liệu JSON/CSV/Markdown"),
         presentation_path: z
           .string()
           .optional()
           .describe("Đường dẫn tệp .pptx đích (bắt buộc nếu không đặt DEFAULT_PRESENTATION_PATH)"),
         design_id: z.string().optional().describe("ID thiết kế Canva Cloud (tùy chọn)"),
         slide_number: z.number().int().min(1).default(1).describe("Vị trí slide cần tạo (mặc định 1)"),
-        title: z.string().optional().describe("Tiêu đề slide"),
+        title: z.string().optional().describe("Tiêu đề slide / bộ slide"),
         subtitle_context: z.string().optional(),
         presenter: z.string().optional().describe("Tên người trình bày (tùy chọn)"),
         palette_id: z.string().default(DEFAULT_PALETTE_ID),
         layout_preference: z
-          .enum(["auto", "kpi_dashboard", "swot_matrix", "card_comparison", "process_timeline"])
+          .enum(["auto", "data_science_deck", "kpi_dashboard", "swot_matrix", "card_comparison", "process_timeline"])
           .default("auto"),
+        multi_slide: z.boolean().optional().describe("Bật chế độ sinh bộ thuyết trình nhiều slide từ dữ liệu"),
+        source_format: z.enum(["auto", "csv", "json", "xlsx", "parquet", "markdown"]).default("auto"),
+        sheet_name: z.union([z.string(), z.number().int()]).optional().describe("Tên hoặc chỉ số sheet cho tệp Excel (.xlsx)"),
+        locale: z.enum(["en", "vi"]).default("en").describe("Định dạng số thập phân ('vi' dùng dấu phẩy thập phân)"),
+        source_label: z.string().optional().describe("Nhãn nguồn dữ liệu hiển thị trên slide"),
+        units: z.record(z.string(), z.string()).optional().describe("Đơn vị đo theo tên cột (vd: { price: 'VND', age: 'years' })"),
+        analyses: z.array(z.string()).optional().describe("Danh sách phân tích cần tạo (tùy chọn)"),
+        target_column: z.string().optional(),
+        prediction_column: z.string().optional(),
+        score_column: z.string().optional(),
+        date_column: z.string().optional(),
+        x_column: z.string().optional(),
+        y_column: z.string().optional(),
+        max_slides: z.number().int().min(1).max(60).optional(),
         bottom_takeaway: z.string().optional(),
         export_thumbnail: z.boolean().default(false),
         preview_mode: z.boolean().default(false).describe("Chế độ xem trước không sửa file gốc"),
@@ -365,36 +379,128 @@ export function registerVisualTools(server: McpServer) {
       try {
         const originalPath = resolvePresentationPath(args.presentation_path);
         const presenter = resolvePresenter(args.presenter);
-        let rawContent = args.data_source.trim();
+        let rawInput = args.data_source.trim();
         let isFile = false;
+        let resolvedSrcPath = "";
+        let ext = "";
 
         try {
-          const resolvedSrc = path.resolve(rawContent);
-          const stat = await fs.stat(resolvedSrc);
+          const candidate = path.resolve(rawInput);
+          const stat = await fs.stat(candidate);
           if (stat.isFile()) {
-            rawContent = await fs.readFile(resolvedSrc, "utf-8");
             isFile = true;
+            resolvedSrcPath = candidate;
+            ext = path.extname(candidate).toLowerCase();
           }
         } catch {
           // Inline raw data string
         }
 
         const palette = getTastePalette(args.palette_id);
-        const parsed = parseInputData(
-          rawContent,
-          args.layout_preference,
-          args.title,
-          args.subtitle_context,
-          args.bottom_takeaway
-        );
-
-        let writeTarget = originalPath;
         const originalShaBefore = await sha256IfExists(originalPath);
+        let writeTarget = originalPath;
         if (args.preview_mode) {
           const prep = await preparePreviewCopy(originalPath);
           writeTarget = prep.previewPath;
           previewCleanup = prep.cleanupDir;
         }
+
+        let isDataScienceDeck =
+          args.multi_slide === true ||
+          args.layout_preference === "data_science_deck" ||
+          ext === ".xlsx" ||
+          ext === ".parquet" ||
+          ext === ".md" ||
+          ext === ".markdown" ||
+          args.source_format === "xlsx" ||
+          args.source_format === "parquet" ||
+          args.source_format === "markdown";
+
+        let rawContent = rawInput;
+        if (!isDataScienceDeck && isFile) {
+          rawContent = await fs.readFile(resolvedSrcPath, "utf-8");
+        }
+
+        if (!isDataScienceDeck && args.layout_preference === "auto") {
+          const trimmed = rawContent.trim();
+          if (trimmed.startsWith("|") && trimmed.includes("\n|")) {
+            isDataScienceDeck = true;
+          } else if (trimmed.startsWith("{")) {
+            try {
+              const obj = JSON.parse(trimmed);
+              if (obj && (obj.models || obj.features || obj.classificationReport || obj.trainingHistory || obj.records || obj.yTrue || obj.y_true || obj.confusionMatrix)) {
+                isDataScienceDeck = true;
+              }
+            } catch {
+              // fallback
+            }
+          } else if (!trimmed.startsWith("[")) {
+            const csvProbe = parseCsvTable(trimmed);
+            if (csvProbe.headers.length >= 3 && csvProbe.rows.length >= 5) {
+              isDataScienceDeck = true;
+            }
+          }
+        }
+
+        if (isDataScienceDeck) {
+          const chartDir = getArtifactDirectory(`ds_charts_${Date.now()}`);
+          const dsResult = await slideEngine.generateDataScienceDeck({
+            presentationPath: writeTarget,
+            dataSource: isFile ? resolvedSrcPath : rawContent,
+            sourceFormat: args.source_format,
+            sheetName: args.sheet_name,
+            locale: args.locale,
+            sourceLabel: args.source_label,
+            units: args.units,
+            analyses: args.analyses,
+            targetColumn: args.target_column,
+            predictionColumn: args.prediction_column,
+            scoreColumn: args.score_column,
+            dateColumn: args.date_column,
+            xColumn: args.x_column,
+            yColumn: args.y_column,
+            title: args.title,
+            subtitleContext: args.subtitle_context,
+            presenter,
+            palette,
+            maxSlides: args.max_slides,
+            chartDir,
+          });
+          const originalShaAfter = await sha256IfExists(originalPath);
+          return {
+            content: [
+              {
+                type: "text",
+                text: JSON.stringify(
+                  {
+                    status: args.preview_mode ? "PREVIEW_ONLY" : "SUCCESS",
+                    previewOnly: args.preview_mode,
+                    originalModified: args.preview_mode ? false : originalShaBefore !== originalShaAfter,
+                    originalSha256Before: originalShaBefore,
+                    originalSha256After: originalShaAfter,
+                    presentationPath: originalPath,
+                    outputPath: writeTarget,
+                    selectedLayout: "data_science_deck",
+                    plannedSlideCount: dsResult.plannedSlideCount,
+                    datascience: dsResult.datascience,
+                    warnings: dsResult.warnings,
+                    audit: dsResult.audit,
+                  },
+                  null,
+                  2
+                ),
+              },
+            ],
+          };
+        }
+
+        const parsed = parseInputData(
+          rawContent,
+          args.layout_preference === "data_science_deck" ? "auto" : args.layout_preference,
+          args.title,
+          args.subtitle_context,
+          args.bottom_takeaway
+        );
 
         const textBank: string[] = [parsed.title];
         if (parsed.subtitleContext) textBank.push(parsed.subtitleContext);

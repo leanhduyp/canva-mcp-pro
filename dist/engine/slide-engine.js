@@ -13,6 +13,9 @@ export class SlideEngine {
     async runPipeline(spec) {
         return runPythonEngine("run_pipeline", spec);
     }
+    async generateDataScienceDeck(params) {
+        return runPythonEngine("generate_datascience_deck", params);
+    }
     async buildKpiDashboard(config) {
         const res = await this.runLayout("kpi_dashboard", config);
         return res.presentationPath;

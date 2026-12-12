@@ -37,7 +37,12 @@
 - [x] Implement Anti-generic Design checker & Vietnamese + English AI slop/emoji validation (`src/design/anti-generic.ts`, `src/taste/taste-rules.ts`)
 - [x] Verified via Vitest (`tests/phase4-design.test.ts` 4/4) & Pytest (`tests/python/test_phase4_typography.py` 1/1)
 
-## Phase 5 — Data Science Presentation Engine (In Progress)
+## Phase 5 — Data Science Presentation Engine (Completed)
+- [x] Multi-format read-only loader (CSV, JSON, XLSX, Parquet, Markdown, Statistical JSON) + Vietnamese number formatting & input SHA-256 verification
+- [x] Exact computations (overview, descriptive stats, missing values, correlation, distribution, OLS regression/scatter, confusion matrix, ROC/PR curves, feature importance, model comparison, training history, time series) with strict refusal to fabricate ROC/p-values/metrics
+- [x] Upgrade `canva_generate_deck_from_data` to build true multi-slide Data Science decks while preserving backward compatibility (`tests/python/test_phase5_datascience.py` 3/3, `tests/phase5-datascience.test.ts` 1/1)
+
+## Phase 6 — Visual Feedback Loop (In Progress)
 - [ ] Phase 3: 25 distinct layouts + Geometry Engine + Native PPTX objects + real 14 declarative layout ops
 - [ ] Phase 4: 13 Design Styles + Design Tokens + audit/fix 57 palettes + Vietnamese cross-platform font stack
 - [ ] Phase 5: Data Science Engine (CSV/JSON/XLSX/Parquet/Markdown -> multi-slide decks & scientific charts)

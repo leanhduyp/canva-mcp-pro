@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .auditor import audit_deck
+from .datascience import generate_datascience_deck
 from .core.io_utils import (
     atomic_save_pptx,
     deck_file_lock,
@@ -156,6 +157,7 @@ COMMANDS = {
     "build_slide": handle_build_slide,
     "build_batch": handle_build_batch,
     "run_pipeline": run_presentation_pipeline,
+    "generate_datascience_deck": generate_datascience_deck,
     "declarative_ops": execute_declarative_operations,
     "trim_slides": handle_trim_slides,
     "restore_backup": handle_restore_backup,
